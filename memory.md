@@ -164,6 +164,95 @@ or derive qty from the sum of `mh_stock_moves`.
 
 ## ACTIONS TAKEN (newest first)
 
+### 2026-12-01 (later)
+- **Inventory “View all” now pages the stock-move history by month.**
+  Was: one sheet dumping every move already loaded in the page window
+  (capped by `mvLimit`, so older months were simply missing).
+  Now: `MoveHistorySheet` queries one month straight from the server
+  (`move_date` between the first and last of the month, ordered newest
+  first, limit 2000) with Previous / Next buttons and a month dropdown,
+  plus a per-month count and in/out totals.
+  - Keyed on `move_date`, not `created_at`: both the app (MoveSheet) and
+    the bill-sync RPC `mh_apply_bill_stock` always write it, so a move
+    entered late still files under the day it happened.
+  - Previous steps past the 24-month dropdown list, so an older book stays
+    reachable; the month it lands on joins the list.
+  - The Stock moves card on the page is unchanged (10 per page, chunked).
+- **Month export in that sheet.** Icon-only download button sits beside the
+  month picker (no label — the month next to it says what is exported) and
+  writes `gavthan-stock-moves-YYYY-MM.xlsx` for the month on screen.
+  `exportMoves` was pulled out into a shared `exportMoveRows(rows, items,
+  tag)` used by both the card and the sheet, so the column set stays one
+  definition. Disabled while a month is loading or empty.
+
+
+### 2026-12-01
+- **Whole web UI redesigned (unslop pass). Features, data flow and SQL are
+  untouched; what changed is every size, colour, word and layout decision.**
+  - **Direction.** Product: the cashbook and stock register of a village
+    restaurant. Character: calm, exact, a little warm. World: the back office
+    behind the kitchen pass, so the neutrals are warm greys, never blue.
+    Moments: the cashflow chart and the stock shelf. Signature: the ledger
+    rule (hairline over hairline) and the settle stamp.
+  - **Layout.** The old 520px centred column is gone. The app is now a real
+    desktop shell: a 264px sidebar (brand, the two books, the signed-in user)
+    beside a 12-column content grid capped at 1560px. Under 900px the sidebar
+    collapses into the tab row under the header, and the grid becomes one
+    column. Module tabs and header still freeze on scroll.
+  - **Ledger page.** Four figures across the top (taken in, paid out, net,
+    unsettled), then the cashflow chart at 8 columns beside the filter panel
+    at 4, then the ruled table full width with the kind switch, settle filter
+    and export in its header.
+  - **Cashflow chart.** Was two bar series side by side. Now mirrored around a
+    zero rule: takings above, spend below, which is what a cashbook shows.
+  - **Inventory page.** Stock value / low or out / movements on top, then "On
+    the shelf" (ranked horizontal bars, each item's bar against a thin bar for
+    its reorder level, red when at or under it) beside a smaller movement line
+    chart and the sync card. Items and stock moves full width below.
+    The shelf now ranks by what runs out next, not by what there is most of.
+  - **Login.** Split screen: a sample ruled register on the left (code, not an
+    image, and labelled a sample), the form on the right. Mobile shows the
+    form alone.
+  - **Type.** Instrument Sans for the interface, IBM Plex Mono for every
+    figure, date and meta line, tabular throughout. Weights 400-600 only.
+  - **Colour.** One warm neutral ramp, three text roles, the house green kept
+    as the single accent. Dark is now the default theme; light is the same
+    system on paper. Removed: glass blur, the green glow under the button, the
+    pulsing live dot, colour shadows and every tinted chip.
+  - **Icons and copy.** `CAT_EMOJI` deleted (categories read as plain text),
+    the warning and chart emoji replaced with the line icons already in the
+    file. Labels are sentence case, uppercase tracked labels are gone, short
+    strings lost their full stops, and the few developer-facing strings were
+    rewritten in product voice.
+  - A preview harness with sample rows was used to check the signed-in screens
+    locally; it is not committed.
+
+
+### 2026-08-12
+- **Stock sync never deducted anything — three real causes, all found by
+  reading live data rather than guessing.**
+  1. **Bill lines key the category as `cat`, not `category`.** Reading the
+     wrong key gave null for every line, so nothing matched an armed
+     category, and the view's EXISTS test then excluded the bill entirely.
+     Signature of this bug: "0 bills not synced" AND "0 lines unmapped"
+     showing at the same time. Fixed to `coalesce(cat, category)` in both
+     SQL and client.
+  2. **`mh_customers.id` is TEXT, not uuid.** RPC params and
+     `mh_stock_sync_log.bill_id` declared uuid → `42883: operator does not
+     exist: text = uuid`, so the functions wouldn't even compile. All bill-id
+     types changed to text. `mh_inventory_items.id` / `mh_stock_moves.id`
+     ARE uuid (their FKs were accepted) — left alone.
+     Repair block added at the top of the SQL: `CREATE OR REPLACE` cannot
+     change a parameter type, so the old uuid-signature functions must be
+     dropped or both signatures coexist and calls stay ambiguous.
+  3. **My own pending filter hid everything when no category was armed** —
+     empty armed set meant no bill had a matching line, so all were
+     classified inert. Now an empty armed set shows everything plus a
+     banner.
+  **Correction worth remembering:** I twice blamed category *naming*
+  (singular vs plural). That was wrong — `"Cold Drinks"`/`"Water Bottle"`
+  matched exactly all along. The user pushed back correctly; the fault was
+  the `cat` key. Don't add fuzzy category matching.
 ### 2026-11-26 — Mapping driven by live mh_menu, keyed on stable menu id
 Billing app HAS a menu table `mh_menu (id text, cat, name, price, available,
 sort_order, image_data)`. Bill `items` lines carry that `id`. Reworked
