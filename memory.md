@@ -178,6 +178,12 @@ or derive qty from the sum of `mh_stock_moves`.
   - Previous steps past the 24-month dropdown list, so an older book stays
     reachable; the month it lands on joins the list.
   - The Stock moves card on the page is unchanged (10 per page, chunked).
+- **Month export in that sheet.** Icon-only download button sits beside the
+  month picker (no label — the month next to it says what is exported) and
+  writes `gavthan-stock-moves-YYYY-MM.xlsx` for the month on screen.
+  `exportMoves` was pulled out into a shared `exportMoveRows(rows, items,
+  tag)` used by both the card and the sheet, so the column set stays one
+  definition. Disabled while a month is loading or empty.
 
 
 ### 2026-12-01

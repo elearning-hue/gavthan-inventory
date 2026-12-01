@@ -278,6 +278,7 @@
   .btn.danger{background:transparent;color:var(--debit);border-color:var(--red-border)}
   .btn.danger:hover{background:var(--red-bg)}
   .btn.sm{width:auto;padding:0 11px;min-height:32px;font-size:12.5px;border-radius:8px}
+  .btn.icon{padding:0;width:32px;min-width:32px;flex:0 0 auto}
   .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 
   /* ── Form controls ──────────────────────────────────────────────────── */
@@ -2248,35 +2249,7 @@
     useEffect(()=>{ if(mvFetchingOlder) setMvLimit(l=> l+MOVES_CHUNK); },[mvFetchingOlder]);
 
     // ----- stock-move export (.xlsx, CSV fallback; exports everything loaded) -----
-    function exportMoves(){
-      if(!moves.length){ toast("Nothing to export"); return; }
-      const label={ in:"Purchase / in", out:"Used / out", waste:"Wastage", adjust:"Adjustment" };
-      const header=["Date","Item","Category","Movement","Qty","Unit","Unit cost","Value","Note","By","Recorded at"];
-      const aoa=[header];
-      moves.forEach(mv=>{
-        const it=items.find(x=>x.id===mv.item_id);
-        const qty=num(mv.qty), cost=num(mv.unit_cost);
-        aoa.push([ String(mv.move_date||mv.created_at||"").slice(0,10), it?it.name:"(item)", (it&&it.category)||"",
-          label[mv.move_type]||mv.move_type||"", qty, (it&&it.unit)||"",
-          cost||"", cost?Math.round(qty*cost*100)/100:"", mv.note||"", mv.created_by||"",
-          mv.created_at?new Date(mv.created_at).toLocaleString("en-IN"):"" ]);
-      });
-      const tag=localISO(new Date());
-      if(typeof XLSX!=="undefined"){
-        const ws=XLSX.utils.aoa_to_sheet(aoa);
-        ws["!cols"]=[{wch:12},{wch:24},{wch:14},{wch:15},{wch:9},{wch:7},{wch:10},{wch:11},{wch:28},{wch:22},{wch:20}];
-        const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,"Stock moves");
-        XLSX.writeFile(wb,"gavthan-stock-moves-"+tag+".xlsx");
-        toast("Exported "+moves.length+" movement"+(moves.length===1?"":"s"));
-      } else {
-        const esc=(v)=>{ const s=v==null?"":String(v); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; };
-        const blob=new Blob(["﻿"+aoa.map(r=>r.map(esc).join(",")).join("\n")],{type:"text/csv;charset=utf-8;"});
-        const url=URL.createObjectURL(blob); const a=document.createElement("a");
-        a.href=url; a.download="gavthan-stock-moves-"+tag+".csv"; document.body.appendChild(a); a.click();
-        setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },120);
-        toast("Excel library unavailable — exported CSV");
-      }
-    }
+    function exportMoves(){ exportMoveRows(moves, items, localISO(new Date())); }
 
     if(loading) return html`<div class="wrap"><div class="empty"><span class="spin" style=${{borderColor:'var(--line-strong)',borderTopColor:'var(--accent)'}}></span><div style=${{marginTop:10}}>Loading stock…</div></div></div>`;
 
@@ -2452,6 +2425,11 @@
         </select>
         <button class="btn ghost sm" disabled=${atLatest} aria-label="Next month"
           onClick=${()=>setMonth(m=>shiftMonth(m,1))}>Next</button>
+        ${/* icon only: the month beside it already says what is being exported */""}
+        <button class="btn ghost sm icon" disabled=${busy||rows.length===0}
+          aria-label=${"Export "+monthLabel(month)+" as a spreadsheet"}
+          title=${"Export "+monthLabel(month)}
+          onClick=${()=>exportMoveRows(rows, items, month)}><${Icon} name="download" size=${15}/></button>
       </div>
 
       ${err && html`<div class="banner" role="alert" style=${{marginTop:12}}>
@@ -2466,6 +2444,39 @@
               ${rows.map(mv=> html`<${MoveRow} key=${mv.id} mv=${mv} items=${items}/>`)}
             </div>`}
     </${Sheet}>`;
+  }
+
+  /* Stock-move export, shared by the card on the page (everything loaded) and
+     the history sheet (one month). `tag` ends up in the file name, so a month
+     export says which month it holds. */
+  function exportMoveRows(rows, items, tag){
+    if(!rows || !rows.length){ toast("Nothing to export"); return; }
+    const label={ in:"Purchase / in", out:"Used / out", waste:"Wastage", adjust:"Adjustment" };
+    const header=["Date","Item","Category","Movement","Qty","Unit","Unit cost","Value","Note","By","Recorded at"];
+    const aoa=[header];
+    rows.forEach(mv=>{
+      const it=items.find(x=>x.id===mv.item_id);
+      const qty=num(mv.qty), cost=num(mv.unit_cost);
+      aoa.push([ String(mv.move_date||mv.created_at||"").slice(0,10), it?it.name:"(item)", (it&&it.category)||"",
+        label[mv.move_type]||mv.move_type||"", qty, (it&&it.unit)||"",
+        cost||"", cost?Math.round(qty*cost*100)/100:"", mv.note||"", mv.created_by||"",
+        mv.created_at?new Date(mv.created_at).toLocaleString("en-IN"):"" ]);
+    });
+    const name="gavthan-stock-moves-"+tag;
+    if(typeof XLSX!=="undefined"){
+      const ws=XLSX.utils.aoa_to_sheet(aoa);
+      ws["!cols"]=[{wch:12},{wch:24},{wch:14},{wch:15},{wch:9},{wch:7},{wch:10},{wch:11},{wch:28},{wch:22},{wch:20}];
+      const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,"Stock moves");
+      XLSX.writeFile(wb,name+".xlsx");
+      toast("Exported "+rows.length+" movement"+(rows.length===1?"":"s"));
+    } else {
+      const esc=(v)=>{ const t=v==null?"":String(v); return /[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t; };
+      const blob=new Blob(["\ufeff"+aoa.map(r=>r.map(esc).join(",")).join("\n")],{type:"text/csv;charset=utf-8;"});
+      const url=URL.createObjectURL(blob); const a=document.createElement("a");
+      a.href=url; a.download=name+".csv"; document.body.appendChild(a); a.click();
+      setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },120);
+      toast("Excel library unavailable, exported CSV");
+    }
   }
 
   const MOVE_META={ in:["+","c","Purchase / in"], out:["−","d","Used / out"], waste:["−","d","Wastage"], adjust:["±","","Adjustment"] };
