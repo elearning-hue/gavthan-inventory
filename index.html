@@ -9,548 +9,580 @@
 <link rel="apple-touch-icon" href="favicon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem("gh-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("gh-theme")==="light"?"light":"dark");}catch(e){}</script>
 <style>
-  /* ═══════════════════════════════════════════════════════
-     GAVTHAN MANAGER — SPATIAL DESIGN SYSTEM
-     Depth-first UI: every surface lives at a measurable
-     elevation; shadows encode altitude, not decoration.
-     ═══════════════════════════════════════════════════════ */
-  /* ─── Minimal modern tokens: neutral surfaces, hierarchy from color +
-     spacing, hairline borders, one strong accent. Flat by default. ─── */
+  /* ═══════════════════════════════════════════════════════════════════
+     GAVTHAN MANAGER — design system
+
+     Direction
+       Product    Cashbook and stock register for a village restaurant:
+                  who settled, what is owed, what is running out.
+       Character  calm, exact, a little warm.
+       World      the back office behind the kitchen pass — ruled ledger
+                  paper, brass, a counter light on after closing. The
+                  neutrals are warm greys, never blue.
+       Moments    the cashflow chart (income above the rule, expense
+                  below it) and the stock shelf (ranked bars, low in red).
+       Signature  the ledger rule: a hairline with a second hairline two
+                  pixels under it, used where a ledger page rules a total.
+                  Plus the settle stamp — a square box, ticked or empty.
+
+     Chrome stays quiet: one neutral ramp, three text roles, one accent.
+     Colour belongs to the figures and the charts.
+     ═══════════════════════════════════════════════════════════════════ */
+
   :root{
-    --bg:#f6f6f7; --surface:#ffffff; --surface-2:#f2f2f3; --surface-3:#e9e9eb;
-    --ink:#17181a; --muted:#5b6067; --muted-2:#767c84;
-    --line:#e7e8ea; --line-strong:#d4d6da;
+    /* warm ink ramp — dark is the default surface of this app */
+    --bg:#121211; --surface:#191917; --surface-2:#20201d; --surface-3:#282824;
+    --ink:#f1eee7; --muted:#a5a098; --muted-2:#7a756c;
+    --line:rgba(241,238,231,.09); --line-strong:rgba(241,238,231,.17);
 
-    /* Brand — emerald, AA on white */
-    --accent:#047857; --accent-600:#065f46; --accent-700:#064e3b;
-    --accent-ink:#065f46; --accent-tint:#ecfdf5; --accent-tint-2:#d1fae5;
-    --accent-fg:#ffffff;
+    /* accent — the house green, kept from the brand, used sparingly */
+    --accent:#36b483; --accent-ink:#8fe0bd; --accent-tint:rgba(54,180,131,.13);
+    --accent-tint-2:rgba(54,180,131,.26); --accent-fg:#06201５;
+    --accent-fg:#071a12;
 
-    /* Semantic */
-    --debit:#dc2626; --credit:#047857; --warn:#b45309;
-    --red-bg:#fef2f2; --red-border:#fecaca;
-    --green-bg:#ecfdf5; --green-border:#a7f3d0;
-    --warn-bg:#fffbeb; --warn-border:#fde68a;
-    --av-sup:#92610e; --toast-bg:#17181a; --toast-ink:#fafafa;
+    /* figures */
+    --credit:#3fbb8a; --debit:#e0705a; --warn:#d19a44;
+    --green-bg:rgba(63,187,138,.11); --green-border:rgba(63,187,138,.28);
+    --red-bg:rgba(224,112,90,.11); --red-border:rgba(224,112,90,.3);
+    --warn-bg:rgba(209,154,68,.11); --warn-border:rgba(209,154,68,.3);
+    --av-sup:#d19a44;
+    --toast-bg:#282824; --toast-ink:#f1eee7;
 
-    /* Flat elevation scale — subtle, consistent */
-    --sh-ground:none;
-    --shadow-sm:0 1px 2px rgba(16,17,20,.05);
-    --shadow:0 1px 3px rgba(16,17,20,.06),0 4px 12px rgba(16,17,20,.05);
-    --shadow-lg:0 8px 30px rgba(16,17,20,.12);
-    --shadow-float:0 4px 12px rgba(4,120,87,.18),0 12px 32px rgba(4,120,87,.16);
+    --shadow-sm:none;
+    --shadow:none;
+    --shadow-lg:0 24px 60px rgba(0,0,0,.5);
+    --shadow-float:0 8px 24px rgba(0,0,0,.4);
     --shadow-inset:none;
 
-    --ring:0 0 0 2px var(--surface),0 0 0 4px var(--accent);
-    --ring-err:0 0 0 2px var(--surface),0 0 0 4px var(--debit);
+    --ring:0 0 0 2px var(--bg),0 0 0 4px var(--accent);
+    --ring-err:0 0 0 2px var(--bg),0 0 0 4px var(--debit);
 
-    --glass:rgba(255,255,255,.82);
-    --glass-border:rgba(255,255,255,.6);
-    --glass-blur:saturate(1.4) blur(10px);
-    --glass-inner:none;
+    /* radius — inner = outer minus the padding between them */
+    --radius:14px; --radius-sm:10px; --radius-lg:18px;
+    --ctrl:10px;
 
-    --radius:12px; --radius-sm:8px; --radius-lg:16px;
+    --ease-out:cubic-bezier(.2,.7,.2,1);
+    --ease-spring:cubic-bezier(.2,.7,.2,1);
 
-    --ease-spring:cubic-bezier(.2,.8,.2,1.05);
-    --ease-out:cubic-bezier(.16,1,.3,1);
+    --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
 
-    color-scheme:light;
-  }
-  :root[data-theme="dark"]{
-    --bg:#0c0e11; --surface:#14171b; --surface-2:#1b1f24; --surface-3:#23282e;
-    --ink:#eceef0; --muted:#9ba3ac; --muted-2:#7b838c;
-    --line:#242930; --line-strong:#343b44;
-
-    /* Dark: brighter emerald on dark, dark ink on primary buttons */
-    --accent:#34d399; --accent-600:#4ade9f; --accent-700:#6ee7b7;
-    --accent-ink:#a7f3d0; --accent-tint:#0d2b20; --accent-tint-2:#14402f;
-    --accent-fg:#08130d;
-
-    --debit:#f87171; --credit:#34d399; --warn:#fbbf24;
-    --red-bg:#2a1414; --red-border:#5c2626;
-    --green-bg:#0d2b20; --green-border:#1d5c40;
-    --warn-bg:#2a2109; --warn-border:#5c4a14;
-    --av-sup:#d0a04e; --toast-bg:#23282e; --toast-ink:#eceef0;
-
-    --sh-ground:none;
-    --shadow-sm:0 1px 2px rgba(0,0,0,.35);
-    --shadow:0 1px 3px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.30);
-    --shadow-lg:0 10px 40px rgba(0,0,0,.55);
-    --shadow-float:0 4px 14px rgba(52,211,153,.14),0 12px 36px rgba(0,0,0,.45);
-    --shadow-inset:none;
-
-    --ring:0 0 0 2px var(--surface),0 0 0 4px var(--accent);
-    --ring-err:0 0 0 2px var(--surface),0 0 0 4px var(--debit);
-
-    --glass:rgba(20,23,27,.82);
-    --glass-border:rgba(255,255,255,.06);
-    --glass-blur:saturate(1.3) blur(12px);
-    --glass-inner:none;
-    --bg-glow:transparent;
     color-scheme:dark;
+  }
+
+  /* the light theme is the same system on paper rather than on ink */
+  :root[data-theme="light"]{
+    --bg:#f7f5f1; --surface:#fffefb; --surface-2:#f1eee8; --surface-3:#e7e3da;
+    --ink:#1b1a17; --muted:#5f5a51; --muted-2:#857f74;
+    --line:rgba(27,26,23,.1); --line-strong:rgba(27,26,23,.2);
+
+    --accent:#0d7a56; --accent-ink:#0b5f43; --accent-tint:rgba(13,122,86,.09);
+    --accent-tint-2:rgba(13,122,86,.22); --accent-fg:#ffffff;
+
+    --credit:#0d7a56; --debit:#b2452a; --warn:#8d6314;
+    --green-bg:rgba(13,122,86,.08); --green-border:rgba(13,122,86,.24);
+    --red-bg:rgba(178,69,42,.08); --red-border:rgba(178,69,42,.24);
+    --warn-bg:rgba(141,99,20,.08); --warn-border:rgba(141,99,20,.26);
+    --av-sup:#8d6314;
+    --toast-bg:#1b1a17; --toast-ink:#faf8f4;
+
+    --shadow-lg:0 20px 50px rgba(27,26,23,.16);
+    --shadow-float:0 6px 18px rgba(27,26,23,.12);
+    color-scheme:light;
   }
 
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--bg);color:var(--ink);
+    font-family:var(--sans);
     font-size:14px;line-height:1.5;
     -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
   }
-
-  /* ── Root shell: the app "lifts" off the page ── */
-  #root{
-    max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;
-    background:var(--surface);
-    box-shadow:0 0 0 1px var(--line);
-    /* NOTE: do NOT set transform/filter/transform-style here — that would turn
-       #root into the containing block for position:fixed/sticky descendants
-       (FAB & sheet overlays), anchoring them to #root instead of the viewport. */
-  }
-  h1,h2,h3{font-family:inherit;font-weight:700;letter-spacing:-.02em;margin:0}
-  .wrap{padding:0 14px 18px}
+  #root{min-height:100vh;min-height:100dvh}
+  h1,h2,h3{font-family:inherit;font-weight:600;letter-spacing:-.015em;margin:0}
   .muted{color:var(--muted)}
   .tiny{font-size:12px}
   .nowrap{white-space:nowrap}
   .row{display:flex;align-items:center;gap:10px}
-  .between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .between{display:flex;align-items:center;justify-content:space-between;gap:12px}
   .grow{flex:1;min-width:0}
   .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 
-  /* ── Topbar — highest z-plane, thicker glass ── */
-  /* Header + module tabs freeze together as one block, so the Ledger /
-     Inventory switch stays reachable while a long list scrolls under it. */
-  .stickytop{position:sticky;top:0;z-index:30;background:var(--surface)}
+  /* the signature: a ledger rule, hairline over hairline */
+  .seclabel{font-size:12px;color:var(--muted);font-weight:500;margin:18px 2px 8px}
+  .rule{height:3px;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);margin:0}
+
+  /* ── Shell: sidebar and content, real desktop proportions ───────────── */
+  .app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100dvh}
+  .side{
+    position:sticky;top:0;align-self:start;height:100dvh;
+    border-right:1px solid var(--line);background:var(--surface);
+    padding:20px 16px 16px;display:flex;flex-direction:column;
+  }
+  .side .brandrow{display:flex;align-items:center;gap:10px;padding:0 4px 20px}
+  .crest{width:32px;height:32px;border-radius:8px;flex:0 0 auto;display:block;object-fit:contain}
+  .brand{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .brand b{font-size:15px;font-weight:600;letter-spacing:-.01em}
+  .brand span{font-size:11.5px;color:var(--muted-2)}
+
+  .navlabel{font-size:11.5px;color:var(--muted-2);font-weight:500;padding:0 6px;margin:24px 0 8px}
+  .navlabel:first-of-type{margin-top:0}
+  .sidenav{display:flex;flex-direction:column;gap:2px}
+  .navbtn{
+    display:flex;align-items:center;gap:10px;width:100%;
+    height:36px;padding:0 10px;border:1px solid transparent;border-radius:var(--ctrl);
+    background:transparent;color:var(--muted);
+    font:inherit;font-size:13.5px;font-weight:500;text-align:left;cursor:pointer;
+    transition:color .14s var(--ease-out),background-color .14s var(--ease-out);
+  }
+  .navbtn .ic-svg{color:var(--muted-2)}
+  .navbtn:hover{color:var(--ink);background:var(--surface-2)}
+  .navbtn.on{background:var(--surface-3);color:var(--ink);border-color:var(--line)}
+  .navbtn.on .ic-svg{color:var(--accent)}
+  .navbtn .count{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--muted-2)}
+
+  .sidefoot{margin-top:auto;padding-top:16px}
+  .userchip{
+    display:flex;align-items:center;gap:10px;padding:10px;
+    border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2);
+  }
+  .userchip .nm{font-size:12.5px;font-weight:500;line-height:1.3}
+  .userchip .rl{font-size:11px;color:var(--muted-2)}
+
+  /* ── Topbar ─────────────────────────────────────────────────────────── */
+  .main{min-width:0;display:flex;flex-direction:column;background:var(--bg)}
   .topbar{
-    position:relative;z-index:1;
-    background:var(--glass);
-    backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
-    border-bottom:1px solid var(--line);
-    padding:14px 18px;
-    padding-top:max(14px,env(safe-area-inset-top));
+    position:sticky;top:0;z-index:30;
+    min-height:60px;padding:10px 28px;
     display:flex;align-items:center;gap:12px;
+    background:var(--bg);border-bottom:1px solid var(--line);
   }
-  .brand{display:flex;flex-direction:column;line-height:1.3;gap:1px}
-  .brand b{font-size:16.5px;font-weight:650;letter-spacing:-.015em}
-  .brand span{font-size:11px;color:var(--muted);letter-spacing:.02em;font-weight:500}
+  .topbar .crest{display:none}
+  .topbar h1{font-size:16px;font-weight:600}
+  .topbar .ctx{font-family:var(--mono);font-size:12px;color:var(--muted-2)}
+  .topacts{display:flex;align-items:center;gap:4px;margin-left:auto}
 
-  /* ── Crest: brand mark = favicon artwork ── */
-  .crest{
-    width:38px;height:38px;border-radius:10px;flex:0 0 auto;
-    display:block;object-fit:contain;background:transparent;
-  }
-
-  /* ── Icon buttons — quiet until hovered ── */
   .iconbtn,.theme-toggle{
-    border:1px solid transparent;
-    background:transparent;
-    border-radius:10px;width:44px;height:44px;
-    display:grid;place-items:center;font-size:15px;color:var(--muted);cursor:pointer;
-    transition:color .15s,background .15s,border-color .15s;
+    border:1px solid transparent;background:transparent;
+    border-radius:var(--ctrl);width:36px;height:36px;
+    display:grid;place-items:center;color:var(--muted);cursor:pointer;
+    transition:color .14s var(--ease-out),background-color .14s var(--ease-out);
   }
   .iconbtn:hover,.theme-toggle:hover{color:var(--ink);background:var(--surface-2)}
-  .iconbtn:active,.theme-toggle:active{background:var(--surface-3)}
-  .theme-toggle{border-radius:50%}
+  .theme-toggle.on{color:var(--accent);background:var(--accent-tint)}
 
-  /* ── Module tabs — segmented control, soft active ── */
-  .modtabs{display:flex;gap:4px;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
-  .modtab{
-    flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
-    border:1px solid transparent;background:transparent;
-    border-radius:10px;padding:10px 8px;min-height:44px;
-    text-align:center;cursor:pointer;font-weight:600;font-size:13.5px;color:var(--muted);
-    transition:color .15s,background .15s;
-  }
-  .modtab:hover:not(.on){color:var(--ink);background:var(--surface-2)}
-  .modtab.on{
-    background:var(--accent-tint);
-    color:var(--accent-ink);
-    border-color:var(--accent-tint-2);
-  }
+  /* module tabs — mobile only; the sidebar carries them on desktop */
+  .modtabs{display:none}
+  .stickytop{display:contents}
 
-  /* ── Cards — flat surfaces, hairline separation ── */
+  /* ── Content grid ───────────────────────────────────────────────────── */
+  .wrap{
+    display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+    gap:16px;align-content:start;
+    width:100%;max-width:1560px;padding:24px 28px 40px;
+  }
+  .wrap>*{min-width:0}
+  .c3{grid-column:span 3}
+  .c4{grid-column:span 4}
+  .c5{grid-column:span 5}
+  .c6{grid-column:span 6}
+  .c7{grid-column:span 7}
+  .c8{grid-column:span 8}
+  .c12{grid-column:1/-1}
+  .wrap>.card,.wrap>.stats,.wrap>.seg,.wrap>.banner,.wrap>.empty{grid-column:1/-1}
+  .wrap>.card{margin-top:0}
+
+  /* ── Cards ──────────────────────────────────────────────────────────── */
   .card{
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    box-shadow:var(--shadow-sm);
-    margin-top:12px;overflow:hidden;
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;
   }
   .card .hd{
-    padding:12px 16px;
-    border-bottom:1px solid var(--line);
-    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:14px 18px;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
   }
-  .card .hd h3{font-size:14px;font-weight:650;letter-spacing:-.01em}
-  .pad{padding:16px}
+  .card .hd h3{font-size:13.5px;font-weight:600}
+  .card .hd .sub{font-size:11.5px;color:var(--muted-2);font-weight:400}
+  .pad{padding:18px}
+  .card>.pad:not(:first-child){padding-top:0}
 
-  /* ── Stat tiles — flat, data leads ── */
-  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  /* ── Figures ────────────────────────────────────────────────────────── */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
   .stat{
-    background:var(--surface-2);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:13px 14px;
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:16px 18px 18px;
   }
-  .stat .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
-  .stat .v{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-top:4px}
-  .stat .pend{font-size:10.5px;font-weight:600;color:var(--muted-2);margin-top:3px;line-height:1.3}
-  .stat.green .v{color:var(--credit)} .stat.red .v{color:var(--debit)} .stat.warn .v{color:var(--warn)}
+  .stat .k{font-size:12px;color:var(--muted);font-weight:500}
+  .stat .v{
+    font-family:var(--mono);font-size:27px;font-weight:500;letter-spacing:-.02em;
+    margin-top:10px;font-variant-numeric:tabular-nums;line-height:1.1;
+  }
+  .stat .pend{font-size:11.5px;color:var(--muted-2);margin-top:8px;line-height:1.35}
+  .stat.green .v{color:var(--credit)}
+  .stat.red .v{color:var(--debit)}
+  .stat.warn .v{color:var(--warn)}
+  .stat.lead{border-color:var(--line-strong)}
+  .stat.lead .v{font-size:32px}
 
-  /* ── List rows ── */
+  /* ── Rows ───────────────────────────────────────────────────────────── */
   .lrow{
-    display:flex;align-items:center;gap:12px;padding:13px 16px;
+    display:flex;align-items:center;gap:14px;padding:13px 18px;
     border-bottom:1px solid var(--line);cursor:pointer;
-    transition:background .12s,transform .1s;
-    position:relative;
+    transition:background-color .12s var(--ease-out);
   }
-  .lrow::before{
-    content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
-    background:var(--accent);opacity:0;transition:opacity .15s;border-radius:0 3px 3px 0;
-  }
-  .lrow:hover{background:var(--surface-2)}
-  .lrow:hover::before{opacity:.4}
   .lrow:last-child{border-bottom:0}
-  .lrow:active{background:var(--surface-3);transform:scale(.995)}
-
-  /* ── Avatar — flat tinted circle ── */
+  .lrow:hover{background:var(--surface-2)}
   .av{
-    width:38px;height:38px;border-radius:50%;flex:0 0 auto;
-    display:grid;place-items:center;font-weight:600;font-size:13.5px;
-    background:var(--accent-tint-2);color:var(--accent-ink);
+    width:34px;height:34px;border-radius:9px;flex:0 0 auto;
+    display:grid;place-items:center;font-weight:500;font-size:13px;
+    background:var(--surface-3);color:var(--ink);
   }
   .av.sup{background:var(--warn-bg);color:var(--av-sup)}
-  .amt{font-weight:650;font-size:15.5px;letter-spacing:-.01em}
+  .amt{font-family:var(--mono);font-weight:500;font-size:14.5px;font-variant-numeric:tabular-nums}
   .amt.d{color:var(--debit)} .amt.c{color:var(--credit)}
-  .pill{
-    display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;
-    border-radius:999px;border:1px solid var(--line);
-    color:var(--muted);background:var(--surface-2);
-  }
-  .pill.low{color:var(--debit);border-color:var(--red-border);background:var(--red-bg)}
-  .pill.ok{color:var(--credit);border-color:var(--green-border);background:var(--green-bg)}
 
-  /* ── Buttons — flat solid, slim; press = subtle scale ── */
+  /* counts and meta are quiet text, not glowing chips */
+  .pill{
+    display:inline-flex;align-items:center;gap:5px;
+    font-family:var(--mono);font-size:11.5px;color:var(--muted-2);
+    padding:0;border:0;background:none;border-radius:0;
+  }
+  .pill::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--muted-2)}
+  .pill.low{color:var(--debit)}
+  .pill.low::before{background:var(--debit)}
+  .pill.ok{color:var(--muted-2)}
+  .pill.ok::before{background:var(--credit)}
+
+  /* ── Buttons ────────────────────────────────────────────────────────── */
   button{font-family:inherit}
   .btn{
-    appearance:none;
-    background:var(--accent);
-    border:1px solid var(--accent);color:var(--accent-fg);
-    padding:11px 16px;min-height:44px;border-radius:10px;
-    font-weight:600;font-size:14px;cursor:pointer;width:100%;
-    transition:background .15s,border-color .15s,transform .1s var(--ease-out);
+    appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--ink);border:1px solid var(--ink);color:var(--bg);
+    padding:0 16px;min-height:40px;border-radius:var(--ctrl);
+    font-weight:500;font-size:13.5px;cursor:pointer;width:100%;
+    transition:background-color .14s var(--ease-out),border-color .14s var(--ease-out),color .14s var(--ease-out),transform .08s var(--ease-out);
   }
-  .btn:hover{background:var(--accent-600);border-color:var(--accent-600)}
-  .btn:active{transform:scale(.98)}
-  .btn.sec{
-    background:var(--surface);color:var(--accent-ink);border-color:var(--line-strong);
-  }
-  .btn.sec:hover{background:var(--surface-2)}
-  .btn.ghost{
-    background:transparent;color:var(--muted);border-color:var(--line);
-  }
+  .btn:hover{background:var(--muted);border-color:var(--muted)}
+  .btn:active{transform:scale(.99)}
+  .btn.sec{background:var(--surface-2);color:var(--ink);border-color:var(--line-strong)}
+  .btn.sec:hover{background:var(--surface-3);border-color:var(--line-strong)}
+  .btn.ghost{background:transparent;color:var(--muted);border-color:var(--line)}
   .btn.ghost:hover{background:var(--surface-2);color:var(--ink)}
-  .btn.danger{
-    background:transparent;color:var(--debit);border-color:var(--red-border);
-  }
+  .btn.accent{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+  .btn.accent:hover{filter:none;background:var(--accent-ink);border-color:var(--accent-ink)}
+  .btn.danger{background:transparent;color:var(--debit);border-color:var(--red-border)}
   .btn.danger:hover{background:var(--red-bg)}
-  .btn.sm{width:auto;padding:7px 12px;min-height:36px;font-size:13px;border-radius:8px}
-  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+  .btn.sm{width:auto;padding:0 11px;min-height:32px;font-size:12.5px;border-radius:8px}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 
-  /* ── Form controls — flat, clear focus ── */
-  label{
-    display:block;font-size:11px;font-weight:600;color:var(--muted);
-    margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em;
-  }
+  /* ── Form controls ──────────────────────────────────────────────────── */
+  label{display:block;font-size:12px;font-weight:500;color:var(--muted);margin:14px 0 6px;letter-spacing:0;text-transform:none}
   input,select,textarea{
-    width:100%;padding:11px 12px;min-height:44px;
-    border:1px solid var(--line-strong);border-radius:10px;
-    background:var(--surface);
-    font-size:15px;font-family:inherit;color:var(--ink);
-    transition:border-color .15s,box-shadow .15s;
+    width:100%;padding:0 12px;min-height:40px;
+    border:1px solid var(--line-strong);border-radius:var(--ctrl);
+    background:var(--surface-2);font-size:14px;font-family:inherit;color:var(--ink);
+    transition:border-color .14s var(--ease-out),box-shadow .14s var(--ease-out);
   }
-  input:focus,select:focus,textarea:focus{
-    outline:none;border-color:var(--accent);box-shadow:var(--ring);
-  }
+  textarea{padding:10px 12px;min-height:76px;line-height:1.5}
+  select{appearance:none;
+    background-image:linear-gradient(45deg,transparent 49%,var(--muted) 50%),linear-gradient(-45deg,transparent 49%,var(--muted) 50%);
+    background-position:calc(100% - 16px) 18px,calc(100% - 11px) 18px;
+    background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:32px}
+  input[type="date"]{padding-right:8px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:var(--ring)}
   input::placeholder,textarea::placeholder{color:var(--muted-2)}
 
-  /* ── Segmented control — soft active ── */
-  .seg{display:flex;gap:4px}
+  .seg{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
   .seg button{
-    flex:1;border:1px solid var(--line);background:transparent;
-    border-radius:9px;padding:9px;min-height:40px;font-weight:600;font-size:13px;
-    color:var(--muted);cursor:pointer;
-    transition:color .15s,background .15s,border-color .15s;
+    flex:1;border:1px solid transparent;background:transparent;border-radius:8px;
+    padding:0 12px;min-height:30px;font-weight:500;font-size:12.5px;color:var(--muted);cursor:pointer;
+    transition:color .14s var(--ease-out),background-color .14s var(--ease-out);
   }
-  .seg button:hover:not(.on){color:var(--ink);background:var(--surface-2)}
-  .seg button.on{
-    background:var(--accent-tint);color:var(--accent-ink);border-color:var(--accent-tint-2);
-  }
-  .seg.alt button.on{
-    background:var(--red-bg);color:var(--debit);border-color:var(--red-border);
-  }
+  .seg button:hover:not(.on){color:var(--ink)}
+  .seg button.on{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  .seg.alt button.on{color:var(--debit)}
+  .seg.full{display:flex;width:100%}
+
   .search{position:relative;margin-top:12px}
-  .search input{padding-left:38px}
-  .search .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.45}
+  .search input{padding-left:36px}
+  .search .ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted-2);line-height:0}
 
-  /* ── FAB — sticky: floats at the bottom of the viewport while scrolling,
-     then settles below the pagination when you reach the end of the page. ── */
+  /* ── Primary action: settles below the content, floats while scrolling ─ */
   .fab{
-    position:sticky;
-    bottom:max(20px,env(safe-area-inset-bottom));
-    z-index:40;
-    width:min(488px,calc(100% - 28px));
-    margin:0 auto 20px;
+    position:sticky;bottom:max(20px,env(safe-area-inset-bottom));z-index:40;
+    grid-column:1/-1;display:flex;justify-content:flex-end;pointer-events:none;
   }
-  .fab .btn{
-    box-shadow:var(--shadow-float);
-    border-radius:12px;
-    font-size:14px;padding:12px 16px;
-  }
-  .fab .btn:active{transform:scale(.98)}
+  .fab .btn{width:auto;pointer-events:auto;box-shadow:var(--shadow-float);min-height:44px;padding:0 20px}
 
-  /* ── Modal / bottom sheet — top-tier surface ── */
+  /* ── Sheets ─────────────────────────────────────────────────────────── */
   .scrim{
-    position:fixed;inset:0;
-    background:rgba(15,10,4,.55);
-    backdrop-filter:blur(6px) saturate(1.4);
-    -webkit-backdrop-filter:blur(6px) saturate(1.4);
-    z-index:50;display:flex;align-items:flex-end;justify-content:center;
+    position:fixed;inset:0;background:rgba(10,10,9,.6);
+    z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;
+    animation:fadeIn .16s var(--ease-out) both;
   }
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
   .sheet{
-    background:var(--surface);
-    width:100%;max-width:520px;
-    border-radius:16px 16px 0 0;
-    max-height:92vh;overflow:auto;padding:6px 18px 28px;
-    animation:sheetUp .24s var(--ease-out) both;
-    box-shadow:var(--shadow-lg);
+    background:var(--surface);width:100%;max-width:520px;
+    border:1px solid var(--line-strong);border-radius:var(--radius-lg);
+    max-height:min(88vh,860px);overflow:auto;padding:4px 20px 24px;
+    animation:sheetUp .2s var(--ease-out) both;box-shadow:var(--shadow-lg);
   }
-  @keyframes sheetUp{
-    from{transform:translateY(24px);opacity:0}
-    to{transform:none;opacity:1}
-  }
-  .handle{
-    width:36px;height:4px;border-radius:99px;
-    background:var(--line-strong);
-    margin:10px auto 6px;
-  }
-  .sheet h2{font-size:19px;font-weight:700;margin:6px 2px 2px;letter-spacing:-.02em}
-
-  /* Sticky action footer inside a sheet — the primary button floats at the
-     bottom of the popup while its content scrolls, and settles at the end. */
+  @keyframes sheetUp{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+  .handle{display:none}
+  .sheet h2{font-size:17px;font-weight:600;margin:18px 2px 4px;letter-spacing:-.015em}
   .sheet-foot{
-    position:sticky;
-    bottom:-1px;
-    margin:16px -18px -28px;
-    padding:14px 18px max(18px,env(safe-area-inset-bottom));
-    background:linear-gradient(180deg, transparent 0%, var(--surface) 30%);
-    z-index:3;
+    position:sticky;bottom:-1px;margin:18px -20px -24px;
+    padding:14px 20px max(16px,env(safe-area-inset-bottom));
+    background:var(--surface);border-top:1px solid var(--line);z-index:3;
   }
 
-  /* ── Ledger entry line ── */
-  .entry{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line)}
+  /* ── Entry lines ────────────────────────────────────────────────────── */
+  .entry{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
   .entry:last-child{border-bottom:0}
-  .dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:0 0 auto;
-    box-shadow:0 1px 3px currentColor}
-  .dot.d{background:var(--debit);color:var(--debit)}
-  .dot.c{background:var(--credit);color:var(--credit)}
+  .dot{width:7px;height:7px;border-radius:2px;margin-top:7px;flex:0 0 auto}
+  .dot.d{background:var(--debit)}
+  .dot.c{background:var(--credit)}
 
-  .empty{text-align:center;color:var(--muted-2);padding:36px 16px}
-  .empty .e{font-size:36px;display:block;margin-bottom:8px;opacity:.65}
+  .empty{text-align:center;color:var(--muted-2);padding:40px 18px;font-size:13px}
+  .empty .ic-svg{width:22px;height:22px;opacity:.7;margin:0 auto 10px;display:block}
+  .empty .e{display:none}
 
-  /* ── Ledger table ── */
-  /* Dr/Cr sized for 6-digit figures with Indian grouping (e.g. 9,99,999) */
-  .lthead,.ltrow{display:grid;grid-template-columns:58px 1fr 76px 76px 46px;gap:0;align-items:stretch;border-bottom:1px solid var(--line)}
-  .lthead>*,.ltrow>*{display:flex;align-items:center;min-width:0;padding:10px 8px;border-right:1px solid var(--line)}
-  .lthead>*:last-child,.ltrow>*:last-child{border-right:0}
-  .lthead>*{justify-content:center;text-align:center}
+  /* ── Ledger table — ruled like a page, figures in mono ──────────────── */
+  .ltable{width:100%}
+  .lthead,.ltrow{
+    display:grid;grid-template-columns:104px minmax(0,1fr) 132px 132px 96px;
+    align-items:stretch;border-bottom:1px solid var(--line);
+  }
+  .lthead>*,.ltrow>*{display:flex;align-items:center;min-width:0;padding:11px 14px}
   .lthead{
-    font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;
+    font-size:11.5px;color:var(--muted);font-weight:500;
+    text-transform:none;letter-spacing:0;
     background:var(--surface-2);
     border-bottom:1px solid var(--line-strong);
+    box-shadow:0 2px 0 -1px var(--line);
   }
-  .ltrow{transition:background .1s;cursor:pointer}
+  .lthead>*:nth-child(3),.lthead>*:nth-child(4){justify-content:flex-end}
+  .lthead>*:last-child{justify-content:center}
+  .ltrow{cursor:pointer;transition:background-color .1s var(--ease-out)}
   .ltrow:last-child{border-bottom:0}
   .ltrow:hover{background:var(--surface-2)}
-  .ltrow:active{background:var(--surface-3)}
   .ltrow:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--accent)}
-  .ltrow-void{opacity:.55}
-  .lt-date{font-size:10.5px;color:var(--muted);line-height:1.2;white-space:nowrap;overflow:hidden}
-  .lt-desc{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
+  .ltrow-void{opacity:.5}
+  .lt-date{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+  .lt-desc{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
   .lt-desc>*{max-width:100%}
-  .lt-desc b{font-size:13px}
-  .lt-desc .sub{font-size:10px;color:var(--muted)}
-  .lt-amt{justify-content:flex-end;font-weight:650;font-size:12.5px;padding-left:5px;padding-right:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .lt-dr{color:var(--credit)} .lt-cr{color:var(--debit)}
+  .lt-desc b{font-size:13.5px;font-weight:500}
+  .lt-desc .sub{font-size:11.5px;color:var(--muted-2)}
+  .lt-amt{
+    justify-content:flex-end;font-family:var(--mono);font-weight:500;font-size:13.5px;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .lt-dr{color:var(--credit)}
+  .lt-cr{color:var(--debit)}
   .lt-setcell{justify-content:center}
-  .setbtn{
-    width:100%;padding:5px 0;border-radius:7px;font-size:11px;font-weight:600;cursor:pointer;
-    border:1px solid var(--line-strong);background:var(--surface);
-    color:var(--ink);transition:background .15s;
-  }
-  .setbtn:hover{background:var(--surface-2)}
-  .setbtn.yes{
-    color:var(--accent-ink);background:var(--accent-tint);border-color:var(--accent-tint-2);
-  }
-  .setbtn.no{
-    color:var(--debit);background:var(--red-bg);border-color:var(--red-border);
-  }
 
-  /* ── Pagination ── */
-  .pager{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+  /* the settle stamp: a box you tick, not a pill you glow */
+  .setbtn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-width:64px;min-height:30px;padding:0 10px;
+    border:1px solid var(--line-strong);border-radius:8px;background:transparent;
+    font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--muted);cursor:pointer;
+    transition:color .14s var(--ease-out),background-color .14s var(--ease-out),border-color .14s var(--ease-out);
+  }
+  .setbtn:hover{background:var(--surface-3);color:var(--ink)}
+  .setbtn.yes{color:var(--credit);border-color:var(--green-border);background:var(--green-bg)}
+  .setbtn.no{color:var(--debit);border-color:var(--red-border);background:var(--red-bg)}
+  .setbtn:disabled{opacity:.5;cursor:not-allowed}
+
+  /* ── Pagination ─────────────────────────────────────────────────────── */
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-top:1px solid var(--line)}
   .pgnums{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
   .pgn{
-    min-width:32px;height:32px;
-    border:1px solid var(--line);background:transparent;
-    border-radius:8px;font-weight:600;font-size:13px;color:var(--muted);cursor:pointer;
-    transition:background .15s,color .15s;
+    min-width:30px;height:30px;border:1px solid transparent;background:transparent;
+    border-radius:8px;font-family:var(--mono);font-weight:500;font-size:12.5px;color:var(--muted);cursor:pointer;
+    transition:color .14s var(--ease-out),background-color .14s var(--ease-out);
   }
   .pgn:hover{background:var(--surface-2);color:var(--ink)}
-  .pgn.on{
-    background:var(--accent-tint);border-color:var(--accent-tint-2);color:var(--accent-ink);
-  }
+  .pgn.on{background:var(--surface-3);border-color:var(--line);color:var(--ink)}
 
-  /* ── Toast ── */
+  /* ── Toast, banners ────────────────────────────────────────────────── */
   .toast{
-    position:fixed;left:50%;transform:translateX(-50%);bottom:88px;z-index:80;
-    background:var(--toast-bg);color:var(--toast-ink);
-    padding:11px 18px;border-radius:14px;font-size:13px;font-weight:600;
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,.08),
-      var(--shadow-lg);
-    max-width:90%;text-align:center;
-    animation:toastIn .2s var(--ease-out) both;
+    position:fixed;left:50%;transform:translateX(-50%);bottom:28px;z-index:80;
+    background:var(--toast-bg);color:var(--toast-ink);border:1px solid var(--line-strong);
+    padding:11px 16px;border-radius:12px;font-size:13px;font-weight:500;
+    box-shadow:var(--shadow-lg);max-width:90%;text-align:center;
+    animation:toastIn .18s var(--ease-out) both;
   }
-  @keyframes toastIn{from{transform:translateX(-50%) translateY(8px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
-  .toast.err{background:var(--debit);color:#fff}
-
-  /* ── Banner ── */
+  @keyframes toastIn{from{transform:translateX(-50%) translateY(6px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+  .toast.err{color:var(--debit);border-color:var(--red-border)}
   .banner{
+    display:flex;align-items:flex-start;gap:10px;
     background:var(--red-bg);color:var(--debit);
-    border:1px solid var(--red-border);border-radius:12px;
-    padding:10px 14px;font-size:13px;font-weight:600;margin-top:12px;
+    border:1px solid var(--red-border);border-radius:var(--radius-sm);
+    padding:11px 14px;font-size:13px;font-weight:500;
   }
   .banner.net{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-border)}
+  .banner.quiet{background:var(--surface-2);color:var(--ink);border-color:var(--line)}
 
-  /* ── Login — quiet, centered, content-first ── */
-  .login{max-width:360px;margin:0 auto;padding:min(18vh,140px) 24px 48px}
-  .login .crest{
-    width:56px;height:56px;border-radius:14px;margin:0 auto 20px;
+  /* ── Live indicator — a state, not an animation ─────────────────────── */
+  .livebadge{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:var(--mono);font-size:11.5px;color:var(--muted-2);
+    padding:0;border:0;background:none;text-transform:none;letter-spacing:0;
   }
-  .login h1{text-align:center;font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:28px}
-  .login p.sub{text-align:center;color:var(--muted);margin:5px 0 24px;font-size:14px}
+  .livebadge.on{color:var(--muted)}
+  .livedot{width:6px;height:6px;border-radius:50%;background:var(--muted-2);flex:0 0 auto}
+  .livebadge.on .livedot{background:var(--credit)}
+
+  /* ── Charts ─────────────────────────────────────────────────────────── */
+  .chart-wrap{width:100%;height:280px}
+  .chart-wrap.sm{height:150px}
+  .chart-wrap.tall{height:420px}
+  .recharts-cartesian-axis-tick text{fill:var(--muted-2);font-family:var(--mono);font-size:11px}
+  .recharts-default-tooltip{font-family:var(--mono)!important}
+  .perseg{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+  .perseg button{
+    border:1px solid transparent;background:transparent;color:var(--muted);
+    border-radius:7px;padding:0 10px;height:26px;
+    font-family:var(--mono);font-size:11.5px;font-weight:500;cursor:pointer;
+    transition:color .14s var(--ease-out),background-color .14s var(--ease-out);
+  }
+  .perseg button:hover:not(.on){color:var(--ink)}
+  .perseg button.on{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  .legend{display:flex;gap:16px;align-items:center;font-size:11.5px;color:var(--muted-2);font-family:var(--mono)}
+  .legend i{width:10px;height:3px;border-radius:2px;display:inline-block;margin-right:6px;vertical-align:2px}
+
+  /* ── Login: the register on the left, the form on the right ─────────── */
+  .loginpage{display:grid;grid-template-columns:1.1fr .9fr;min-height:100dvh}
+  .loginart{
+    position:relative;overflow:hidden;padding:48px;
+    background:var(--surface);border-right:1px solid var(--line);
+    display:flex;flex-direction:column;
+  }
+  .loginart .brandrow{display:flex;align-items:center;gap:10px}
+  .loginart .lead{
+    margin-top:auto;font-size:30px;line-height:1.2;font-weight:600;letter-spacing:-.025em;max-width:16em;
+  }
+  .loginart .lead em{font-style:normal;color:var(--accent)}
+  .loginart .leadsub{margin-top:14px;color:var(--muted);font-size:14px;max-width:34em}
+  /* the moment: a ruled page of the real thing, built in code */
+  .regcard{
+    margin-top:36px;border:1px solid var(--line-strong);border-radius:var(--radius);
+    background:var(--bg);overflow:hidden;max-width:520px;box-shadow:var(--shadow-float);
+  }
+  .regcard .rhd{
+    display:flex;align-items:baseline;justify-content:space-between;
+    padding:14px 16px;border-bottom:1px solid var(--line-strong);
+    font-size:12px;color:var(--muted)
+  }
+  .regcard .rhd b{font-size:13px;color:var(--ink);font-weight:600}
+  .regrow{
+    display:grid;grid-template-columns:minmax(0,1fr) 92px 92px;
+    gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:12.5px;
+  }
+  .regrow:last-child{border-bottom:0}
+  .regrow span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .regrow .f{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .regrow .f.c{color:var(--credit)}
+  .regrow .f.d{color:var(--debit)}
+  .regtot{
+    display:grid;grid-template-columns:minmax(0,1fr) 92px 92px;gap:8px;
+    padding:12px 16px;background:var(--surface-2);
+    border-top:1px solid var(--line-strong);font-size:12.5px;font-weight:500;
+  }
+  .regtot .f{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+  .loginside{display:flex;align-items:center;justify-content:center;padding:48px 32px;background:var(--bg)}
+  .login{width:100%;max-width:340px}
+  .login h1{font-size:22px;font-weight:600;letter-spacing:-.02em}
+  .login p.sub{color:var(--muted);margin:8px 0 28px;font-size:13.5px}
+  .login .crest{width:36px;height:36px;margin-bottom:20px}
   .login label:first-of-type{margin-top:0}
-  .login .btn{margin-top:4px}
+  .login .btn{margin-top:20px;min-height:44px}
+  .login .hint{margin-top:20px;font-size:12px;color:var(--muted-2);line-height:1.5}
+  .boot{min-height:100dvh;display:grid;place-items:center;color:var(--muted)}
+
   .spin{
-    width:18px;height:18px;
-    border:2px solid rgba(255,255,255,.35);border-top-color:#fff;
-    border-radius:50%;display:inline-block;
-    animation:sp .7s linear infinite;vertical-align:-3px;
+    width:16px;height:16px;border:2px solid var(--line-strong);border-top-color:var(--accent);
+    border-radius:50%;display:inline-block;animation:sp .8s linear infinite;vertical-align:-3px;
   }
   @keyframes sp{to{transform:rotate(360deg)}}
 
-  /* ── Live realtime badge ── */
-  .livebadge{
-    display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:600;
-    text-transform:uppercase;letter-spacing:.06em;color:var(--muted-2);
-    padding:4px 10px;border-radius:999px;
-    border:1px solid var(--line);background:var(--surface-2);
+  /* ── Responsive ─────────────────────────────────────────────────────── */
+  @media (max-width:1180px){
+    .wrap{padding:20px}
+    .c3{grid-column:span 6}.c4{grid-column:span 6}.c5,.c7,.c8{grid-column:1/-1}
   }
-  .livebadge.on{
-    color:var(--credit);border-color:var(--green-border);background:var(--green-bg);
-  }
-  .livedot{width:7px;height:7px;border-radius:50%;background:var(--muted-2);flex:0 0 auto}
-  .livebadge.on .livedot{
-    background:var(--credit);
-    animation:pulse 1.8s infinite;
-  }
-  @keyframes pulse{
-    0%{box-shadow:0 0 0 0 rgba(16,185,129,.45)}
-    70%{box-shadow:0 0 0 7px rgba(16,185,129,0)}
-    100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}
-  }
-
-  /* ── Charts ── */
-  .chart-wrap{width:100%;height:210px}
-  .recharts-cartesian-axis-tick text{fill:var(--muted)}
-  .perseg{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
-  .perseg button{
-    border:1px solid var(--line);background:transparent;
-    color:var(--muted);border-radius:999px;padding:5px 12px;
-    font-size:11px;font-weight:600;cursor:pointer;transition:background .15s,color .15s;
-  }
-  .perseg button:hover:not(.on){color:var(--ink);background:var(--surface-2)}
-  .perseg button.on{
-    background:var(--accent-tint);border-color:var(--accent-tint-2);color:var(--accent-ink);
-  }
-
-  /* ── Responsive — framed on tablet / desktop ── */
-  @media (min-width:768px){
-    body{padding:32px 24px}
-    #root{
-      max-width:760px;
-      min-height:calc(100vh - 64px);
-      border-radius:16px;
-      box-shadow:0 0 0 1px var(--line),var(--shadow-lg);
+  @media (max-width:900px){
+    .app{grid-template-columns:minmax(0,1fr)}
+    .side{display:none}
+    .stickytop{display:block;position:sticky;top:0;z-index:30;background:var(--bg)}
+    .topbar{position:relative;padding:10px 16px}
+    .topbar .crest{display:block}
+    .modtabs{
+      display:flex;gap:2px;padding:6px 16px 10px;background:var(--bg);
+      border-bottom:1px solid var(--line);
     }
-    .stickytop{border-radius:16px 16px 0 0}
-    .topbar{border-radius:16px 16px 0 0}
+    .modtab{
+      flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+      border:1px solid transparent;border-radius:var(--ctrl);background:transparent;
+      min-height:38px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;
+    }
+    .modtab.on{background:var(--surface-2);color:var(--ink);border-color:var(--line)}
+    .modtab.on .ic-svg{color:var(--accent)}
+    .wrap{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px 16px 32px}
+    .topbar .ctxlong{display:none}
+    .card .hd{flex-direction:column;align-items:flex-start;gap:10px}
+    .card .hd>.row{width:100%;flex-wrap:wrap}
+    .search{width:100%!important}
+    .c3,.c4,.c5,.c6,.c7,.c8{grid-column:1/-1}
+    .stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
     .stat .v{font-size:23px}
+    .stat.lead .v{font-size:26px}
+    .lthead,.ltrow{grid-template-columns:50px minmax(0,1fr) 66px 66px 56px}
+    .lthead>*,.ltrow>*{padding:10px 6px}
+    .lt-desc b{font-size:13px}
+    .lt-desc .sub{font-size:11px}
+    .lt-date{font-size:11px;white-space:normal;line-height:1.25}
+    .lt-amt{font-size:12.5px}
+    .setbtn{min-width:0;width:100%;padding:0 4px}
+    .fab{justify-content:stretch}
+    .fab .btn{width:100%}
+    .chart-wrap{height:230px}
+    .chart-wrap.tall{height:320px}
+    .loginpage{grid-template-columns:minmax(0,1fr)}
+    .loginart{display:none}
+    .loginside{padding:32px 20px;min-height:100dvh}
+    .scrim{padding:0;align-items:flex-end}
+    .sheet{max-width:none;border-radius:var(--radius-lg) var(--radius-lg) 0 0;border-bottom:0;max-height:92dvh}
   }
-  @media (min-width:1024px){#root{max-width:900px}}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 
-  /* ═══ Accessibility layer ═══ */
-
-  /* Visible keyboard focus on every interactive control (mouse clicks stay clean) */
+  /* ── Focus ──────────────────────────────────────────────────────────── */
   .btn:focus-visible,.iconbtn:focus-visible,.theme-toggle:focus-visible,
-  .modtab:focus-visible,.seg button:focus-visible,.pgn:focus-visible,
-  .setbtn:focus-visible,.perseg button:focus-visible{
+  .modtab:focus-visible,.navbtn:focus-visible,.seg button:focus-visible,.pgn:focus-visible,
+  .setbtn:focus-visible,.perseg button:focus-visible,.lrow:focus-visible{
     outline:none;box-shadow:var(--ring);
   }
-  .btn:focus-visible{box-shadow:var(--ring),inset 0 1px 0 rgba(255,255,255,.25)}
-  .lrow:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--accent)}
   input:focus-visible,select:focus-visible,textarea:focus-visible{
-    outline:none;border-color:var(--accent);box-shadow:var(--ring),var(--shadow-inset);background:var(--surface);
+    outline:none;border-color:var(--accent);box-shadow:var(--ring);
   }
+  .ic-svg{display:inline-block;flex:0 0 auto}
+  .btn .ic-svg,.setbtn .ic-svg,.navbtn .ic-svg,.modtab .ic-svg{flex:0 0 auto}
 
-  /* Tabular figures so money columns and stats stay column-aligned */
-  .amt,.lt-amt,.stat .v{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
-
-  /* Inline SVG icons (Lucide) replacing emoji as structural icons */
-  .ic-svg{display:inline-block;vertical-align:-.18em;flex:0 0 auto}
-  .btn .ic-svg,.setbtn .ic-svg{margin-right:7px;vertical-align:-.2em}
-  .modtab .ic-svg{flex:0 0 auto}
-  .search .ic{line-height:0}
-  .empty .ic-svg{width:34px;height:34px;opacity:.55;margin-bottom:8px}
-
-  /* Bigger tap area for the settle toggle */
-  .setbtn{min-height:40px}
-
-  /* Settle-status filter (ledger header): tinted when active */
-  .settlebtn.un{color:var(--debit);border-color:var(--red-border);background:var(--red-bg)}
-  .settlebtn.yes{color:var(--accent-ink);border-color:var(--accent-tint-2);background:var(--accent-tint)}
-
-  /* ── Google Translate: no visible UI. Header toggle drives it via cookie.
-     Kill the injected top banner/tooltips; never let it shift the layout. ── */
+  /* ── Google Translate: no injected UI, no layout shift ──────────────── */
   body{top:0!important;position:static!important}
   .goog-te-banner-frame,.goog-te-banner-frame.skiptranslate,
   iframe.goog-te-banner-frame,.goog-te-menu-frame,
   #goog-gt-tt,.goog-te-balloon-frame,
   .goog-tooltip,.goog-tooltip:hover{display:none!important}
-  /* modern GT injects the "Translated into…" bar as a bare skiptranslate iframe
-     directly under <body>; our #gt_widget lives inside .topbar so it's unaffected */
   body>iframe.skiptranslate,body>.skiptranslate{display:none!important;visibility:hidden!important;height:0!important}
   html.translated-ltr body,html.translated-rtl body{top:0!important}
-  /* engine element must stay renderable (display:none stops Google initialising),
-     so clip it out of sight instead */
   #gt_widget{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
-  .theme-toggle.on{color:var(--accent);background:var(--accent-tint);border-color:var(--accent-tint-2)}
   .goog-text-highlight{background:transparent!important;box-shadow:none!important}
 </style>
 </head>
@@ -689,7 +721,12 @@
     folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
     trend:'<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/>',
     pencil:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
-    languages:'<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>'
+    languages:'<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+    alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    filter:'<path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/>',
+    arrowDown:'<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+    arrowUp:'<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>',
+    sync:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/>'
   };
   function Icon({name,size=18,cls=""}){
     return html`<svg class=${"ic-svg "+cls} width=${size} height=${size} viewBox="0 0 24 24"
@@ -737,7 +774,7 @@
   };
 
   /* ---------- theme (light / dark) ---------- */
-  const getTheme = ()=>{ try{ return localStorage.getItem("gh-theme")==="dark" ? "dark" : "light"; }catch(e){ return "light"; } };
+  const getTheme = ()=>{ try{ return localStorage.getItem("gh-theme")==="light" ? "light" : "dark"; }catch(e){ return "dark"; } };
   const applyTheme = (t)=>{ document.documentElement.setAttribute("data-theme", t==="dark"?"dark":"light"); try{ localStorage.setItem("gh-theme",t); }catch(e){} };
 
   /* ---------- language toggle (English <-> Marathi via Google Translate) ---------- */
@@ -760,8 +797,10 @@
   function themeColors(){
     const cs=getComputedStyle(document.documentElement);
     const g=(n,f)=>{ const v=cs.getPropertyValue(n).trim(); return v||f; };
-    return { accent:g("--accent","#1f6f54"), debit:g("--debit","#b5492a"), credit:g("--credit","#1f6f54"),
-      warn:g("--warn","#b07d11"), muted:g("--muted","#6f6a62"), line:g("--line","#e8e2d6"), surface:g("--surface","#ffffff") };
+    return { accent:g("--accent","#36b483"), debit:g("--debit","#e0705a"), credit:g("--credit","#3fbb8a"),
+      warn:g("--warn","#d19a44"), muted:g("--muted","#a5a098"), muted2:g("--muted-2","#7a756c"),
+      line:g("--line","rgba(241,238,231,.09)"), lineStrong:g("--line-strong","rgba(241,238,231,.17)"),
+      ink:g("--ink","#f1eee7"), surface:g("--surface","#191917"), surface2:g("--surface-2","#20201d") };
   }
 
   /* ---------- Supabase Realtime ----------
@@ -831,54 +870,119 @@
 
   function ChartsUnavailable(){
     return html`<div class="card"><div class="pad">
-      <div class="banner net">📊 Charts library didn't load (offline / CDN blocked). Your live totals and lists above still update in real time.</div>
+      <div class="banner quiet"><${Icon} name="alert" size=${15}/>
+        <span>The chart library didn't load, so the graphs are missing. Every figure and list
+        on this page is still live.</span></div>
     </div></div>`;
   }
 
-  /* ---- Ledger live dashboard: income vs expense over a chosen period ---- */
+  /* ---- Cashflow: income above the rule, expense below it ----------------
+     One chart, one baseline. Mirroring the two series around zero is what a
+     cashbook actually shows — the day's takings against the day's spend — and
+     it reads in one glance where two side-by-side bars did not. */
   function LedgerDash({entries,live}){
     if(typeof Recharts==="undefined") return html`<${ChartsUnavailable}/>`;
     const [period,setPeriod]=useState("month");
     const C=themeColors();
-    const { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, Legend } = Recharts;
+    const { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, ReferenceLine } = Recharts;
     const tip=chartTooltip(C);
     const data=useMemo(()=>{
       const def=periodDef(period); const { buckets, map, unit }=chartBuckets(def);
-      buckets.forEach(b=>{ b.income=0; b.expense=0; });
+      buckets.forEach(b=>{ b.income=0; b.spend=0; });
       entries.forEach(e=>{ const b=map[bucketKey(e.entry_date||e.created_at, unit)]; if(!b) return;
-        if(e.entry_type==="expense") b.expense+=num(e.amount); else b.income+=num(e.amount); });
+        if(e.entry_type==="expense") b.spend-=num(e.amount); else b.income+=num(e.amount); });
       return buckets;
     },[entries,period]);
-    const hasData = data.some(d=> d.income>0 || d.expense>0);
+    const hasData = data.some(d=> d.income>0 || d.spend<0);
+    const totIn = data.reduce((t,d)=>t+d.income,0);
+    const totOut = data.reduce((t,d)=>t-d.spend,0);
     return html`<div class="card">
-      <div class="hd"><h3>Cashflow · ${periodDef(period).title}</h3><${LiveBadge} live=${live}/></div>
+      <div class="hd">
+        <div>
+          <h3>Cashflow</h3>
+          <div class="sub">Takings above the rule, spend below · ${periodDef(period).title}</div>
+        </div>
+        <div class="row" style=${{gap:12}}>
+          <${LiveBadge} live=${live}/>
+          <${PeriodSeg} value=${period} onChange=${setPeriod}/>
+        </div>
+      </div>
       <div class="pad">
-        <${PeriodSeg} value=${period} onChange=${setPeriod}/>
         ${!hasData
-          ? html`<div class="empty"><${Icon} name="trend"/>No entries in this period yet</div>`
-          : html`<div class="chart-wrap">
-              <${ResponsiveContainer} width="100%" height="100%">
-                <${BarChart} data=${data} margin=${{top:8,right:6,left:-14,bottom:0}} barGap=${2}>
-                  <${CartesianGrid} strokeDasharray="3 3" stroke=${C.line} vertical=${false}/>
-                  <${XAxis} dataKey="label" tick=${{fontSize:10,fill:C.muted}} tickLine=${false} axisLine=${{stroke:C.line}} minTickGap=${8}/>
-                  <${YAxis} tick=${{fontSize:10,fill:C.muted}} tickLine=${false} axisLine=${false} width=${42} tickFormatter=${(v)=>v>=1000?(v/1000)+"k":v}/>
-                  <${Tooltip} ...${tip} formatter=${(v,n)=>[money(v),n]}/>
-                  <${Legend} wrapperStyle=${{fontSize:11,paddingTop:4}}/>
-                  <${Bar} name="Income" dataKey="income" fill=${C.credit} radius=${[4,4,0,0]} maxBarSize=${22}/>
-                  <${Bar} name="Expense" dataKey="expense" fill=${C.debit} radius=${[4,4,0,0]} maxBarSize=${22}/>
-                </${BarChart}>
-              </${ResponsiveContainer}>
+          ? html`<div class="empty"><${Icon} name="trend"/>Nothing recorded in this period</div>`
+          : html`<div>
+              <div class="chart-wrap">
+                <${ResponsiveContainer} width="100%" height="100%">
+                  <${BarChart} data=${data} margin=${{top:8,right:4,left:0,bottom:0}} barGap=${2} stackOffset="sign">
+                    <${CartesianGrid} stroke=${C.line} vertical=${false}/>
+                    <${XAxis} dataKey="label" tick=${{fontSize:11,fill:C.muted2}} tickLine=${false}
+                      axisLine=${{stroke:C.line}} minTickGap=${14}/>
+                    <${YAxis} tick=${{fontSize:11,fill:C.muted2}} tickLine=${false} axisLine=${false} width=${50}
+                      tickFormatter=${(v)=>{ const a=Math.abs(v); return a>=1000?(a/1000)+"k":String(a); }}/>
+                    <${ReferenceLine} y=${0} stroke=${C.lineStrong}/>
+                    <${Tooltip} ...${tip} formatter=${(v,n)=>[money(Math.abs(v)),n]}/>
+                    <${Bar} name="Taken in" dataKey="income" fill=${C.credit} radius=${[3,3,0,0]} maxBarSize=${18}/>
+                    <${Bar} name="Paid out" dataKey="spend" fill=${C.debit} radius=${[0,0,3,3]} maxBarSize=${18}/>
+                  </${BarChart}>
+                </${ResponsiveContainer}>
+              </div>
+              <div class="between" style=${{marginTop:14}}>
+                <div class="legend">
+                  <span><i style=${{background:C.credit}}></i>Taken in ${money(totIn)}</span>
+                  <span><i style=${{background:C.debit}}></i>Paid out ${money(totOut)}</span>
+                </div>
+                <div class="legend">Net ${money(totIn-totOut)}</div>
+              </div>
             </div>`}
       </div>
     </div>`;
   }
 
-  /* ---- Inventory live dashboard: stock levels (snapshot) + movement over a period ---- */
-  function InventoryDash({levels,moves,live}){
+  /* ---- Stock shelf: what is closest to running out, ranked --------------- */
+  function StockLevels({levels,live}){
     if(typeof Recharts==="undefined") return html`<${ChartsUnavailable}/>`;
+    const C=themeColors();
+    const { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, Cell } = Recharts;
+    const tip=chartTooltip(C);
+    return html`<div class="card">
+      <div class="hd">
+        <div><h3>On the shelf</h3><div class="sub">Closest to its reorder level first</div></div>
+        <${LiveBadge} live=${live}/>
+      </div>
+      <div class="pad">
+        ${levels.length===0
+          ? html`<div class="empty"><${Icon} name="package"/>No items yet</div>`
+          : html`<div>
+              <div class="chart-wrap" style=${{height:Math.max(180,levels.length*38)}}>
+                <${ResponsiveContainer} width="100%" height="100%">
+                  <${BarChart} data=${levels} layout="vertical" margin=${{top:4,right:16,left:0,bottom:4}}>
+                    <${CartesianGrid} stroke=${C.line} horizontal=${false}/>
+                    <${XAxis} type="number" tick=${{fontSize:11,fill:C.muted2}} tickLine=${false} axisLine=${false}/>
+                    <${YAxis} type="category" dataKey="name" width=${136} tick=${{fontSize:11.5,fill:C.muted}}
+                      tickLine=${false} axisLine=${false}/>
+                    <${Tooltip} ...${tip} formatter=${(v)=>[v,"on hand"]}/>
+                    <${Bar} dataKey="qty" name="On hand" barSize=${10} radius=${[0,5,5,0]}>
+                      ${levels.map((d,i)=> html`<${Cell} key=${i} fill=${d.low?C.debit:C.accent}/>`)}
+                    </${Bar}>
+                    <${Bar} dataKey="reorder" name="Reorder level" barSize=${3} radius=${[0,2,2,0]} fill=${C.muted2}/>
+                  </${BarChart}>
+                </${ResponsiveContainer}>
+              </div>
+              <div class="legend" style=${{marginTop:12}}>
+                <span><i style=${{background:C.debit}}></i>At or under its reorder level</span>
+                <span><i style=${{background:C.muted2}}></i>Reorder level</span>
+              </div>
+            </div>`}
+      </div>
+    </div>`;
+  }
+
+  /* ---- Movement: a thin line, deliberately smaller than the shelf ------- */
+  function StockFlow({moves}){
+    if(typeof Recharts==="undefined") return null;
     const [period,setPeriod]=useState("week");
     const C=themeColors();
-    const { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, Legend, Cell } = Recharts;
+    const { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } = Recharts;
     const tip=chartTooltip(C);
     const activity=useMemo(()=>{
       const def=periodDef(period); const { buckets, map, unit }=chartBuckets(def);
@@ -892,40 +996,31 @@
     },[moves,period]);
     const hasActivity = activity.some(d=> d.in>0 || d.out>0);
     return html`<div class="card">
-      <div class="hd"><h3>Live stock levels</h3><${LiveBadge} live=${live}/></div>
-      <div class="pad">
-        ${levels.length===0
-          ? html`<div class="empty"><${Icon} name="package"/>No items yet</div>`
-          : html`<div class="chart-wrap">
-              <${ResponsiveContainer} width="100%" height="100%">
-                <${BarChart} data=${levels} margin=${{top:8,right:6,left:-14,bottom:0}}>
-                  <${CartesianGrid} strokeDasharray="3 3" stroke=${C.line} vertical=${false}/>
-                  <${XAxis} dataKey="name" tick=${{fontSize:10,fill:C.muted}} tickLine=${false} axisLine=${{stroke:C.line}} interval=${0} angle=${-18} textAnchor="end" height=${52}/>
-                  <${YAxis} tick=${{fontSize:10,fill:C.muted}} tickLine=${false} axisLine=${false} width=${34}/>
-                  <${Tooltip} ...${tip} formatter=${(v)=>[v,"qty"]}/>
-                  <${Bar} dataKey="qty" radius=${[4,4,0,0]} maxBarSize=${34}>
-                    ${levels.map((d,i)=> html`<${Cell} key=${i} fill=${d.low?C.debit:C.accent}/>`)}
-                  </${Bar}>
-                </${BarChart}>
-              </${ResponsiveContainer}>
-            </div>
-            <div class="tiny muted" style=${{margin:"8px 2px 2px"}}>Bars in red are at or below reorder level.</div>`}
-        <div class="tiny muted" style=${{margin:"16px 2px 8px",fontWeight:700,textTransform:"uppercase",letterSpacing:".05em"}}>Movement · ${periodDef(period).title}</div>
+      <div class="hd">
+        <div><h3>Movement</h3><div class="sub">${periodDef(period).title}</div></div>
         <${PeriodSeg} value=${period} onChange=${setPeriod}/>
+      </div>
+      <div class="pad">
         ${!hasActivity
-          ? html`<div class="empty" style=${{padding:"18px 16px"}}>No stock movement in this period</div>`
-          : html`<div class="chart-wrap" style=${{height:170}}>
-              <${ResponsiveContainer} width="100%" height="100%">
-                <${BarChart} data=${activity} margin=${{top:6,right:6,left:-14,bottom:0}} barGap=${2}>
-                  <${CartesianGrid} strokeDasharray="3 3" stroke=${C.line} vertical=${false}/>
-                  <${XAxis} dataKey="label" tick=${{fontSize:10,fill:C.muted}} tickLine=${false} axisLine=${{stroke:C.line}} minTickGap=${8}/>
-                  <${YAxis} tick=${{fontSize:10,fill:C.muted}} tickLine=${false} axisLine=${false} width=${28}/>
-                  <${Tooltip} ...${tip}/>
-                  <${Legend} wrapperStyle=${{fontSize:11,paddingTop:4}}/>
-                  <${Bar} name="In" dataKey="in" fill=${C.credit} radius=${[4,4,0,0]} maxBarSize=${18}/>
-                  <${Bar} name="Out" dataKey="out" fill=${C.debit} radius=${[4,4,0,0]} maxBarSize=${18}/>
-                </${BarChart}>
-              </${ResponsiveContainer}>
+          ? html`<div class="empty" style=${{padding:"28px 16px"}}>Nothing moved in this period</div>`
+          : html`<div>
+              <div class="chart-wrap sm">
+                <${ResponsiveContainer} width="100%" height="100%">
+                  <${LineChart} data=${activity} margin=${{top:6,right:6,left:0,bottom:0}}>
+                    <${CartesianGrid} stroke=${C.line} vertical=${false}/>
+                    <${XAxis} dataKey="label" tick=${{fontSize:11,fill:C.muted2}} tickLine=${false}
+                      axisLine=${{stroke:C.line}} minTickGap=${16}/>
+                    <${YAxis} tick=${{fontSize:11,fill:C.muted2}} tickLine=${false} axisLine=${false} width=${34}/>
+                    <${Tooltip} ...${tip}/>
+                    <${Line} name="In" type="monotone" dataKey="in" stroke=${C.accent} strokeWidth=${2} dot=${false}/>
+                    <${Line} name="Out" type="monotone" dataKey="out" stroke=${C.muted2} strokeWidth=${1.5} dot=${false}/>
+                  </${LineChart}>
+                </${ResponsiveContainer}>
+              </div>
+              <div class="legend" style=${{marginTop:12}}>
+                <span><i style=${{background:C.accent}}></i>In</span>
+                <span><i style=${{background:C.muted2}}></i>Out and wastage</span>
+              </div>
             </div>`}
       </div>
     </div>`;
@@ -992,50 +1087,113 @@
       })();
     },[session]);
 
-    if(boot) return html`<div class="login"><img class="crest" src="favicon.svg" alt="" style=${{margin:"0 auto 20px"}}/><p class="sub">Loading…</p></div>`;
+    if(boot) return html`<div class="boot"><span class="spin"></span></div>`;
     if(!session) return html`<${Login} />${toastEl}`;
     if(me && me.active===false)
-      return html`<div class="login"><h1>Account disabled</h1><p class="sub">Ask an admin to re-enable your login.</p><button class="btn sec" onClick=${()=>sb.auth.signOut()}>Sign out</button></div>`;
+      return html`<div class="loginside"><div class="login">
+        <img class="crest" src="favicon.svg" alt=""/>
+        <h1>This account is switched off</h1>
+        <p class="sub">An admin has to turn it back on before you can sign in</p>
+        <button class="btn sec" onClick=${()=>sb.auth.signOut()}>Sign out</button>
+      </div></div>`;
 
     return html`
-      <div class="stickytop">
-      <${Header} me=${me} module=${module} />
-      <div class="modtabs" role="tablist">
-        <div class=${"modtab"+(module==="ledger"?" on":"")} aria-pressed=${module==="ledger"} ...${clickable(()=>setModule("ledger"))}>
-          <${Icon} name="book"/>Ledger</div>
-        <div class=${"modtab"+(module==="inventory"?" on":"")} aria-pressed=${module==="inventory"} ...${clickable(()=>setModule("inventory"))}>
-          <${Icon} name="package"/>Inventory</div>
+      <div class="app">
+        <aside class="side">
+          <div class="brandrow">
+            <img class="crest" src="favicon.svg" alt=""/>
+            <div class="brand"><b class="notranslate">${CFG.hotelName||"Gavthan"}</b>
+              <span>Cashbook and stock</span></div>
+          </div>
+          <div class="navlabel">Books</div>
+          <nav class="sidenav">
+            ${MODULES.map(m=> html`<button key=${m[0]} class=${"navbtn"+(module===m[0]?" on":"")}
+              aria-current=${module===m[0]?"page":undefined} onClick=${()=>setModule(m[0])}>
+              <${Icon} name=${m[2]} size=${17}/>${m[1]}</button>`)}
+          </nav>
+          <div class="sidefoot">
+            ${!online && html`<div class="banner net" style=${{marginBottom:10,fontSize:12}}>
+              <${Icon} name="alert" size=${15}/><span>Offline — nothing will save until you reconnect</span></div>`}
+            <div class="userchip">
+              <div class="av">${userInitials(me)}</div>
+              <div class="grow">
+                <div class="nm ell">${me&&me.display_name?initCap(me.display_name):(me&&me.email?me.email.split("@")[0]:"Staff")}</div>
+                <div class="rl">${me&&me.role==="admin"?"Admin":"Staff"}</div>
+              </div>
+              <button class="iconbtn" aria-label="Sign out" title="Sign out"
+                onClick=${()=>{ if(confirm("Sign out?")) sb.auth.signOut(); }}><${Icon} name="logout" size=${16}/></button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="main">
+          <div class="stickytop">
+            <${Header} me=${me} module=${module} online=${online}/>
+            <div class="modtabs" role="tablist">
+              ${MODULES.map(m=> html`<div key=${m[0]} class=${"modtab"+(module===m[0]?" on":"")} role="tab"
+                aria-selected=${module===m[0]} ...${clickable(()=>setModule(m[0]))}>
+                <${Icon} name=${m[2]} size=${16}/>${m[1]}</div>`)}
+            </div>
+          </div>
+          ${module==="ledger" ? html`<${Ledger} me=${me} online=${online}/>` : html`<${Inventory} me=${me} online=${online}/>`}
+        </div>
       </div>
-      </div>
-      ${!online && html`<div class="wrap" style=${{paddingBottom:0}}><div class="banner net">⚠ Offline — changes will fail until reconnected.</div></div>`}
-      ${module==="ledger" ? html`<${Ledger} me=${me} online=${online}/>` : html`<${Inventory} me=${me} online=${online}/>`}
       ${toastEl}
     `;
   }
 
-  function Header({me,module}){
+  // The two books this app keeps. The sidebar carries them on a desktop, the
+  // tab row under the header does on a phone.
+  const MODULES=[["ledger","Ledger","book"],["inventory","Inventory","package"]];
+  const userInitials = (me)=>{
+    const n=(me&&(me.display_name||me.email))||'';
+    const parts=String(n).replace(/@.*$/,'').split(/[\s._-]+/).filter(Boolean);
+    return ((parts[0]||'')[0]||'G').toUpperCase()+((parts[1]||'')[0]||'').toUpperCase();
+  };
+
+  function Header({me,module,online}){
     const [theme,setTheme]=useState(getTheme());
     const [lang,setLang]=useState(getLang());
     function toggle(){ const n=theme==="dark"?"light":"dark"; setTheme(n); applyTheme(n); }
     // mount the hidden translate engine so the googtrans cookie is applied on load
     useEffect(()=>{ mountGT(); },[]);
     function toggleLang(){ setGTLang(lang==="mr"?"en":"mr"); }   // saves + reloads
-    return html`<div class="topbar">
-      <img class="crest" src="favicon.svg" alt=""/>
-      <div class="brand"><b class="notranslate">${CFG.hotelName||"Gavthan"}</b>
-        <span>${module==="ledger"?"Receivables & Payables":"Inventory control"}</span></div>
-      <div class="row" style=${{marginLeft:"auto",gap:8}}>
-        <div id="gt_widget" aria-hidden="true"></div>
-        <button class=${"theme-toggle notranslate"+(lang==="mr"?" on":"")} aria-label=${lang==="mr"?"Switch to English":"Translate to Marathi"} title=${lang==="mr"?"English":"मराठी"} onClick=${toggleLang}><${Icon} name="languages"/></button>
-        <button class="theme-toggle" aria-label=${"Switch to "+(theme==="dark"?"light":"dark")+" mode"} title=${"Switch to "+(theme==="dark"?"light":"dark")+" mode"} onClick=${toggle}><${Icon} name=${theme==="dark"?"sun":"moon"}/></button>
-        <button class="iconbtn" aria-label="Sign out" title=${"Sign out ("+(me?me.email:"")+")"} onClick=${()=>{ if(confirm("Sign out?")) sb.auth.signOut(); }}><${Icon} name="logout"/></button>
+    const today=new Date().toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+    return html`<header class="topbar">
+      <img class="crest notranslate" src="favicon.svg" alt="" style=${{width:28,height:28}}/>
+      <div>
+        <h1>${module==="ledger"?"Ledger":"Inventory"}</h1>
+        <div class="ctx"><span class="ctxlong">${module==="ledger"?"Receivables and payables":"Stock on hand"} · </span>${today}</div>
       </div>
-    </div>`;
+      <div class="topacts">
+        <div id="gt_widget" aria-hidden="true"></div>
+        ${!online && html`<span class="pill low" title="No connection">Offline</span>`}
+        <button class=${"theme-toggle notranslate"+(lang==="mr"?" on":"")}
+          aria-label=${lang==="mr"?"Switch to English":"Translate to Marathi"}
+          title=${lang==="mr"?"English":"मराठी"} onClick=${toggleLang}><${Icon} name="languages" size=${17}/></button>
+        <button class="theme-toggle" aria-label=${"Switch to "+(theme==="dark"?"light":"dark")+" theme"}
+          title=${"Switch to "+(theme==="dark"?"light":"dark")+" theme"} onClick=${toggle}>
+          <${Icon} name=${theme==="dark"?"sun":"moon"} size=${17}/></button>
+        <button class="iconbtn" aria-label="Sign out" title=${"Sign out ("+(me?me.email:"")+")"}
+          onClick=${()=>{ if(confirm("Sign out?")) sb.auth.signOut(); }}><${Icon} name="logout" size=${17}/></button>
+      </div>
+    </header>`;
   }
 
   /* =====================================================================
      LOGIN  (reuses Supabase auth + your existing mh_users)
      ===================================================================== */
+  // The sample register on the left is the one moment on this screen: the real
+  // thing the app keeps, ruled like a page, with the figures in mono. Marked
+  // as a sample so nobody reads it as their own data.
+  const SAMPLE_DAY=[
+    ["Bill 142 · table 4","2,480",""],
+    ["Vegetables · Kamble","","1,150"],
+    ["Bill 143 · parcel","1,120",""],
+    ["Gas cylinder","","1,900"],
+    ["Bill 146 · table 2","3,260",""],
+  ];
+
   function Login(){
     const [email,setEmail]=useState(""); const [pw,setPw]=useState("");
     const [busy,setBusy]=useState(false); const [err,setErr]=useState("");
@@ -1043,19 +1201,48 @@
       e&&e.preventDefault(); setErr(""); setBusy(true);
       const { error } = await sb.auth.signInWithPassword({ email:email.trim(), password:pw });
       setBusy(false);
-      if(error) setErr(error.message||"Login failed");
+      if(error) setErr(error.message||"Could not sign in");
     }
-    return html`<form class="login" onSubmit=${submit}>
-      <img class="crest" src="favicon.svg" alt=""/>
-      <h1>${CFG.hotelName||"Gavthan"} Manager</h1>
-      ${err && html`<div class="banner" role="alert" style=${{marginBottom:14}}>${err}</div>`}
-      <label>Email</label>
-      <input type="email" value=${email} autoComplete="username" onChange=${e=>setEmail(e.target.value)} placeholder="you@hotel.com"/>
-      <label>Password</label>
-      <input type="password" value=${pw} autoComplete="current-password" onChange=${e=>setPw(e.target.value)} placeholder="••••••••"/>
-      <div style=${{height:16}}></div>
-      <button class="btn" disabled=${busy||!email||!pw}>${busy?html`<span class="spin"></span> Signing in…`:"Sign in"}</button>
-    </form>`;
+    const house=CFG.hotelName||"Gavthan";
+    return html`<div class="loginpage">
+      <section class="loginart" aria-hidden="true">
+        <div class="brandrow">
+          <img class="crest" src="favicon.svg" alt=""/>
+          <div class="brand"><b class="notranslate">${house}</b><span>Cashbook and stock</span></div>
+        </div>
+        <h2 class="lead">The day's takings, the day's spend, and what the shelves have <em>left</em></h2>
+        <p class="leadsub">Bills settled at the counter land here on their own. Everything else is two
+          taps: who paid, and what went out of the store.</p>
+        <div class="regcard">
+          <div class="rhd"><b>Register</b><span>sample day · Dr / Cr</span></div>
+          ${SAMPLE_DAY.map(r=> html`<div class="regrow" key=${r[0]}>
+            <span>${r[0]}</span>
+            <span class="f c">${r[1]}</span>
+            <span class="f d">${r[2]}</span>
+          </div>`)}
+          <div class="regtot"><span>Closed</span><span class="f c">6,860</span><span class="f d">3,050</span></div>
+        </div>
+      </section>
+
+      <section class="loginside">
+        <form class="login" onSubmit=${submit}>
+          <img class="crest" src="favicon.svg" alt=""/>
+          <h1>Sign in to ${house} Manager</h1>
+          <p class="sub">Staff and admin accounts for the ledger and the store</p>
+          ${err && html`<div class="banner" role="alert" style=${{marginBottom:14}}>
+            <${Icon} name="alert" size=${15}/><span>${err}</span></div>`}
+          <label for="li-email">Email</label>
+          <input id="li-email" type="email" value=${email} autoComplete="username"
+            onChange=${e=>setEmail(e.target.value)} placeholder="you@hotel.com"/>
+          <label for="li-pw">Password</label>
+          <input id="li-pw" type="password" value=${pw} autoComplete="current-password"
+            onChange=${e=>setPw(e.target.value)} placeholder="••••••••"/>
+          <button class="btn" disabled=${busy||!email||!pw}>
+            ${busy?html`<span class="spin"></span> Signing in`:"Sign in"}</button>
+          <p class="hint">No account here is self-served. Ask an admin to add you to the staff list.</p>
+        </form>
+      </section>
+    </div>`;
   }
 
   /* =====================================================================
@@ -1066,7 +1253,6 @@
      ===================================================================== */
   const INCOME_CATS  = ["Sales","Investment","Other income"];
   const EXPENSE_CATS = ["Supplies / Purchase","Salary / Wages","Rent","Utilities","Gas / Fuel","Equipment","Repairs","Marketing","Transport","Misc"];
-  const CAT_EMOJI = { "Sales":"🧾","Investment":"💰","Other income":"➕","Supplies / Purchase":"🛒","Salary / Wages":"👤","Rent":"🏠","Utilities":"💡","Gas / Fuel":"🔥","Equipment":"🔧","Repairs":"🛠","Marketing":"📣","Transport":"🚚","Misc":"📦" };
 
   function monthLabel(m){
     if(!m) return ""; const p=m.split("-");
@@ -1413,86 +1599,126 @@
 
     if(loading) return html`<div class="wrap"><div class="empty"><span class="spin" style=${{borderColor:'var(--line-strong)',borderTopColor:'var(--accent)'}}></span><div style=${{marginTop:10}}>Loading cashbook…</div></div></div>`;
 
-    return html`<div class="wrap">
-      <${LedgerDash} entries=${chartBase} live=${live}/>
-      <div class="card" style=${{marginTop:12}}><div class="pad">
-        <div class="seg" style=${{marginBottom:10}}>
-          ${[["all","All"],["month","Month"],["year","Year"],["dates","Dates"]].map(o=>
-            html`<button key=${o[0]} class=${mode===o[0]?"on":""} onClick=${()=>setMode(o[0])}>${o[1]}</button>`)}
-        </div>
-        ${mode==="month" && html`<select value=${month} onChange=${e=>setMonth(e.target.value)}>
-          ${months.map(m=> html`<option key=${m} value=${m}>${monthLabel(m)}</option>`)}</select>`}
-        ${mode==="year" && html`<select value=${year} onChange=${e=>setYear(e.target.value)}>
-          ${years.map(y=> html`<option key=${y} value=${y}>${y}</option>`)}</select>`}
-        ${mode==="dates" && html`<div class="row" style=${{gap:8}}>
-          <input type="date" value=${dFrom} onChange=${e=>setDFrom(e.target.value)}/>
-          <span class="muted tiny">to</span>
-          <input type="date" value=${dTo} onChange=${e=>setDTo(e.target.value)}/></div>`}
-        <label>Staff</label>
-        <select value=${staff} onChange=${e=>setStaff(e.target.value)}>
-          <option value="all">All staff</option>
-          <option value="__none">Unassigned</option>
-          ${staffOpts.map(o=> html`<option key=${o.value} value=${o.value}>${o.label}</option>`)}
-        </select>
-        <label>Category</label>
-        <select value=${catF} onChange=${e=>setCatF(e.target.value)}>
-          <option value="all">All categories</option>
-          ${catOpts.map(c=> html`<option key=${c} value=${c}>${(CAT_EMOJI[c]||"")+" "+c}</option>`)}
-        </select>
-        <div class="search" style=${{marginTop:10}}><span class="ic"><${Icon} name="search" size=${16}/></span>
-          <input placeholder="Search description / category" value=${q} onChange=${e=>setQ(e.target.value)}/></div>
-      </div></div>
+    const filtered = mode!=="month" || staff!=="all" || catF!=="all" || !!q.trim() || kind!=="all" || settleF!=="all";
+    function resetFilters(){ setMode("month"); setStaff("all"); setCatF("all"); setQ(""); setKind("all"); setSettleF("all"); }
 
+    return html`<div class="wrap">
       <div class="stats">
-        <div class="stat green"><div class="k">Income</div><div class="v">${money(income)}</div>
-          ${pendingIncome>0 && html`<div class="pend">+${money(pendingIncome)} pending</div>`}</div>
-        <div class="stat red"><div class="k">Expense</div><div class="v">${money(expense)}</div>
-          ${pendingExpense>0 && html`<div class="pend">+${money(pendingExpense)} pending</div>`}</div>
+        <div class="stat green">
+          <div class="k">Taken in</div>
+          <div class="v">${money(income)}</div>
+          ${pendingIncome>0
+            ? html`<div class="pend">${money(pendingIncome)} more is recorded but not settled</div>`
+            : html`<div class="pend">Settled entries only</div>`}
+        </div>
+        <div class="stat red">
+          <div class="k">Paid out</div>
+          <div class="v">${money(expense)}</div>
+          ${pendingExpense>0
+            ? html`<div class="pend">${money(pendingExpense)} more is recorded but not settled</div>`
+            : html`<div class="pend">Settled entries only</div>`}
+        </div>
+        <div class="stat lead">
+          <div class="k">Net · ${periodLabel}${staff!=="all"?(" · "+(staff==="__none"?"unassigned":dispName(staff,userMap))):""}${catF!=="all"?(" · "+catF):""}</div>
+          <div class="v" style=${{color: net>=0?'var(--credit)':'var(--debit)'}}>${money(net)}</div>
+          <div class="pend">${net>=0?"In hand for this period":"Short for this period"}</div>
+        </div>
+        <div class=${"stat"+(unsettledCount>0?" warn":"")}>
+          <div class="k">Unsettled</div>
+          <div class="v">${unsettledCount}</div>
+          <div class="pend">${unsettledCount>0
+            ? html`<button class="btn ghost sm" style=${{marginTop:2}} onClick=${()=>{setSettleF("un");setKind("all");}}>Show them</button>`
+            : "Nothing is waiting on a payment"}</div>
+        </div>
       </div>
-      <div class="stat" style=${{marginTop:10}}>
-        <div class="k">Net · ${periodLabel}${staff!=="all"?(" · "+(staff==="__none"?"unassigned":dispName(staff,userMap))):""}${catF!=="all"?(" · "+catF):""}</div>
-        <div class="v" style=${{color: net>=0?'var(--credit)':'var(--debit)'}}>${money(net)}</div>
-        ${unsettledCount>0 && html`<div class="pend">Settled only · ${unsettledCount} unsettled entr${unsettledCount===1?"y":"ies"} excluded</div>`}
-      </div>
+
+      <section class="c8"><${LedgerDash} entries=${chartBase} live=${live}/></section>
+
+      <aside class="c4">
+        <div class="card">
+          <div class="hd">
+            <h3>Filter</h3>
+            ${filtered && html`<button class="btn ghost sm" onClick=${resetFilters}>Reset</button>`}
+          </div>
+          <div class="pad">
+            <div class="seg full">
+              ${[["all","All"],["month","Month"],["year","Year"],["dates","Dates"]].map(o=>
+                html`<button key=${o[0]} class=${mode===o[0]?"on":""} onClick=${()=>setMode(o[0])}>${o[1]}</button>`)}
+            </div>
+            <div style=${{height:12}}></div>
+            ${mode==="month" && html`<select aria-label="Month" value=${month} onChange=${e=>setMonth(e.target.value)}>
+              ${months.map(m=> html`<option key=${m} value=${m}>${monthLabel(m)}</option>`)}</select>`}
+            ${mode==="year" && html`<select aria-label="Year" value=${year} onChange=${e=>setYear(e.target.value)}>
+              ${years.map(y=> html`<option key=${y} value=${y}>${y}</option>`)}</select>`}
+            ${mode==="dates" && html`<div class="row" style=${{gap:8}}>
+              <input aria-label="From" type="date" value=${dFrom} onChange=${e=>setDFrom(e.target.value)}/>
+              <span class="muted tiny">to</span>
+              <input aria-label="To" type="date" value=${dTo} onChange=${e=>setDTo(e.target.value)}/></div>`}
+            <label for="f-staff">Staff</label>
+            <select id="f-staff" value=${staff} onChange=${e=>setStaff(e.target.value)}>
+              <option value="all">All staff</option>
+              <option value="__none">Unassigned</option>
+              ${staffOpts.map(o=> html`<option key=${o.value} value=${o.value}>${o.label}</option>`)}
+            </select>
+            <label for="f-cat">Category</label>
+            <select id="f-cat" value=${catF} onChange=${e=>setCatF(e.target.value)}>
+              <option value="all">All categories</option>
+              ${catOpts.map(c=> html`<option key=${c} value=${c}>${c}</option>`)}
+            </select>
+            <div class="search"><span class="ic"><${Icon} name="search" size=${16}/></span>
+              <input aria-label="Search entries" placeholder="Search description or category" value=${q} onChange=${e=>setQ(e.target.value)}/></div>
+          </div>
+        </div>
+      </aside>
 
       ${(pending.length>0 || liveSales!==importedSales) && html`<div class="card"><div class="pad">
         <div class="between">
           <div><b>Sales from bills</b>
             <div class="tiny muted">On record ${money(liveSales)} · imported ${money(importedSales)}</div></div>
-          ${pending.length>0 && html`<button class="btn sm" disabled=${!online} onClick=${()=>setImp(true)}>Import ${pending.length}</button>`}
-        </div>
-        ${(liveSales!==importedSales || zeroBills>0) && html`<button class="btn ghost sm" style=${{width:'100%',marginTop:10}} onClick=${()=>setRecon(true)}><${Icon} name="reconcile"/>Reconcile ${billRows.length} bills${zeroBills?(" · "+zeroBills+" show ₹0"):""}</button>`}
-      </div></div>`}
-
-      ${isAdmin && html`<button class="btn ghost sm" style=${{width:'100%',marginTop:12}} onClick=${()=>setShowImport(v=>!v)}><${Icon} name=${showImport?"chevronDown":"chevronRight"}/>${showImport?"Hide Excel import":"Import from Excel"}</button>`}
-      ${isAdmin && showImport && html`<div class="card" style=${{marginTop:8}}><div class="pad between">
-        <div><b>Import from Excel</b><div class="tiny muted">Admin · Date · Description · User · Dr · Cr</div></div>
-        <button class="btn sec sm" onClick=${()=>setXls(true)}><${Icon} name="upload" size=${16}/>Upload</button>
-      </div></div>`}
-
-      <div class="seg" style=${{marginTop:12}}>
-        <button class=${kind==="all"?"on":""} onClick=${()=>setKind("all")}>All</button>
-        <button class=${kind==="income"?"on":""} onClick=${()=>setKind("income")}>Income</button>
-        <button class=${kind==="expense"?"on":""} onClick=${()=>setKind("expense")}>Expense</button>
-      </div>
-
-      <div class="card" style=${{marginTop:12}}>
-        <div class="hd">
-          <h3 style=${{fontSize:14}}>${shown.length} entr${shown.length===1?"y":"ies"}${shown.length>PAGE_SIZE?(" · page "+(safePage+1)+"/"+totalPages):""}</h3>
           <div class="row" style=${{gap:6}}>
+            ${(liveSales!==importedSales || zeroBills>0) && html`<button class="btn ghost sm" onClick=${()=>setRecon(true)}>
+              <${Icon} name="reconcile" size=${15}/>Reconcile ${billRows.length} bills${zeroBills?(" · "+zeroBills+" at zero"):""}</button>`}
+            ${pending.length>0 && html`<button class="btn sec sm" disabled=${!online} onClick=${()=>setImp(true)}>Import ${pending.length}</button>`}
+          </div>
+        </div>
+      </div></div>`}
+
+      ${isAdmin && html`<div class="card"><div class="pad between">
+        <div><b>Import from Excel</b>
+          <div class="tiny muted">Admin only · columns: date, description, user, Dr, Cr</div></div>
+        <div class="row" style=${{gap:6}}>
+          <button class="btn ghost sm" onClick=${()=>setShowImport(v=>!v)}>
+            <${Icon} name=${showImport?"chevronDown":"chevronRight"} size=${15}/>${showImport?"Hide":"Show"}</button>
+          ${showImport && html`<button class="btn sec sm" onClick=${()=>setXls(true)}><${Icon} name="upload" size=${15}/>Choose file</button>`}
+        </div>
+      </div></div>`}
+
+      <div class="card">
+        <div class="hd">
+          <div>
+            <h3>${shown.length} entr${shown.length===1?"y":"ies"}</h3>
+            <div class="sub">${shown.length>PAGE_SIZE?("Page "+(safePage+1)+" of "+totalPages):"All on one page"}</div>
+          </div>
+          <div class="row" style=${{gap:8}}>
+            <div class="seg">
+              <button class=${kind==="all"?"on":""} onClick=${()=>setKind("all")}>All</button>
+              <button class=${kind==="income"?"on":""} onClick=${()=>setKind("income")}>In</button>
+              <button class=${kind==="expense"?"on":""} onClick=${()=>setKind("expense")}>Out</button>
+            </div>
             <button class=${"btn ghost sm settlebtn"+(settleF==="un"?" un":settleF==="yes"?" yes":"")}
               aria-pressed=${settleF!=="all"}
               title="Filter by settle status"
               onClick=${()=>setSettleF(f=> f==="all"?"un":f==="un"?"yes":"all")}>
-              <${Icon} name="check" size=${15}/>${settleF==="un"?("Unsettled"+(unsettledCount?" · "+unsettledCount:"")):settleF==="yes"?"Settled":"Settle: All"}
+              <${Icon} name="check" size=${15}/>${settleF==="un"?("Unsettled"+(unsettledCount?" · "+unsettledCount:"")):settleF==="yes"?"Settled":"Any status"}
             </button>
-            ${shown.length>0 && html`<button class="btn ghost sm" onClick=${exportData} title="Download as Excel (.xlsx)"><${Icon} name="download" size=${16}/>Export</button>`}
+            ${shown.length>0 && html`<button class="btn ghost sm" onClick=${exportData} title="Download as .xlsx">
+              <${Icon} name="download" size=${15}/>Export</button>`}
           </div>
         </div>
-        ${shown.length===0? html`<div class="empty"><${Icon} name="inbox"/>No entries match this filter</div>`
-        : html`<div>
+        ${shown.length===0? html`<div class="empty"><${Icon} name="inbox"/>Nothing matches this filter</div>`
+        : html`<div class="ltable">
             <div class="lthead">
-              <span>Date</span><span>Description</span><span>Dr</span><span>Cr</span><span>Settle</span>
+              <span>Date</span><span>Description</span><span>Dr</span><span>Cr</span><span>Settled</span>
             </div>
             ${pageItems.map(e=>{ const isInc=kindOf(e)==="income"; const p=dateOf(e).split("-");
               const dmy=p.length===3?(p[2]+"/"+p[1]+"/"+p[0].slice(2)):dateOf(e);
@@ -1500,37 +1726,44 @@
               // still counts fully toward Expense (so it is NOT dimmed like a
               // voided row), but toggling it would desync it from its pair.
               const isBalancing = isPartialRow(e) && kindOf(e)==="expense";
+              const marks=[];
+              if(e.settled_by&&e.created_by&&e.settled_by!==e.created_by) marks.push("reassigned");
+              if(e.source==="bill") marks.push("from a bill");
+              if(e.reversed) marks.push("reversed");
+              if(isReversal(e)) marks.push("reversal");
+              if(isPartialRow(e)) marks.push(isInc?"outstanding":"balancing, locked");
+              if(e.partially_settled) marks.push("part paid");
               return html`<div class=${"ltrow"+(e.reversed||isReversal(e)?" ltrow-void":"")} key=${e.id} aria-label=${"View entry: "+(e.note||e.category||"entry")} ...${clickable(()=>setDetail(e))}>
                 <span class="lt-date">${dmy}</span>
                 <span class="lt-desc">
                   <b class="ell">${e.note|| (isInc?"Income":"Expense")}</b>
-                  <div class="sub ell">${(CAT_EMOJI[e.category]||"")+" "+(e.category||"—")} · ${creditOf(e)?dispName(creditOf(e),userMap):"unassigned"}${e.settled_by&&e.created_by&&e.settled_by!==e.created_by?" ⇄":""}${e.source==="bill"?" · auto":""}${e.reversed?" · reversed":""}${isReversal(e)?" · reversal":""}${isPartialRow(e)?(isInc?" · outstanding":" · balancing · locked"):""}${e.partially_settled?" · part paid":""}</div>
+                  <div class="sub ell">${e.category||"—"} · ${creditOf(e)?dispName(creditOf(e),userMap):"unassigned"}${marks.length?(" · "+marks.join(" · ")):""}</div>
                 </span>
                 <span class="lt-amt lt-dr">${isInc?numFmt(e.amount):""}</span>
                 <span class="lt-amt lt-cr">${isInc?"":numFmt(e.amount)}</span>
                 <span class="lt-setcell"><button class=${"setbtn "+(e.settled===false?"no":"yes")} disabled=${isBalancing}
-                  title=${isBalancing?"Generated balancing entry — locked":(e.settled===false?"Record payment received":"Mark unpaid")}
+                  title=${isBalancing?"Generated balancing entry, locked":(e.settled===false?"Record payment received":"Mark unpaid")}
                   onClick=${(ev)=>{ev.stopPropagation(); if(isBalancing) return; if(e.settled===false) openSettle(e); else setSettle(e.id,false);}}>${e.settled===false?"No":"Yes"}</button></span>
               </div>`; })}
           </div>`}
         ${shown.length>PAGE_SIZE && html`<div class="pager">
-          <button class="btn ghost sm" disabled=${safePage===0} onClick=${()=>setPage(Math.max(0,safePage-1))}>← Prev</button>
+          <button class="btn ghost sm" disabled=${safePage===0} onClick=${()=>setPage(Math.max(0,safePage-1))}>Previous</button>
           <div class="pgnums">
             ${pageBtns.map(p=> html`<button key=${p} class=${"pgn"+(p===safePage?" on":"")} onClick=${()=>setPage(p)}>${p+1}</button>`)}
           </div>
-          <button class="btn ghost sm" disabled=${safePage>=totalPages-1} onClick=${()=>setPage(Math.min(totalPages-1,safePage+1))}>Next →</button>
+          <button class="btn ghost sm" disabled=${safePage>=totalPages-1} onClick=${()=>setPage(Math.min(totalPages-1,safePage+1))}>Next</button>
         </div>`}
       </div>
-    </div>
 
-    <div class="fab"><button class="btn" onClick=${()=>setSheet({kind:"expense"})}><${Icon} name="plus"/>Add income / expense</button></div>
+      <div class="fab"><button class="btn accent" onClick=${()=>setSheet({kind:"expense"})}><${Icon} name="plus" size=${17}/>New entry</button></div>
+    </div>
 
     ${sheet && html`<${EntrySheet} kind0=${sheet.kind} meEmail=${meEmail} isAdmin=${isAdmin}
         users=${users} userMap=${userMap} onClose=${()=>setSheet(null)} onSaved=${()=>{setSheet(null);load();}}/>`}
     ${detail && html`<${Sheet} onClose=${()=>setDetail(null)} title="Entry detail">
         <div class="banner" style=${{background:'var(--surface-2)',color:'var(--ink)',borderColor:'var(--line-strong)'}}>
           <b>${detail.note||detail.category||"Entry"}</b><br/>
-          <span class="tiny muted">${(CAT_EMOJI[detail.category]||"")+" "+(detail.category||"—")} · ${dateOf(detail)}</span>
+          <span class="tiny muted">${detail.category||"—"} · ${dateOf(detail)}</span>
         </div>
         <label>Credited to${detail.settled===false?" (set when payment is received)":""}</label>
         ${isAdmin
@@ -1642,7 +1875,7 @@
       <input value=${amt} onChange=${e=>setAmt(e.target.value)} inputMode="decimal" autoFocus placeholder="0"/>
       <label>Category</label>
       <select value=${cat} onChange=${e=>setCat(e.target.value)}>
-        ${cats.map(c=> html`<option key=${c} value=${c}>${(CAT_EMOJI[c]||"")+" "+c}</option>`)}
+        ${cats.map(c=> html`<option key=${c} value=${c}>${c}</option>`)}
       </select>
       <label>Date</label>
       <input type="date" value=${date} onChange=${e=>setDate(e.target.value)}/>
@@ -1760,7 +1993,7 @@
         (${money(Math.abs(totalDrift))} out). Tap Sync on a row to post the bill's current total.
       </div>`}
       ${orphanRows.length>0 && html`<div>
-        <div class="tiny muted" style=${{margin:"14px 2px 6px",fontWeight:700,textTransform:"uppercase",letterSpacing:".05em"}}>No longer on record</div>
+        <div class="seclabel">No longer on record</div>
         <div class="tiny muted" style=${{margin:"0 2px 8px"}}>Imported from a bill that has since been deleted or un-settled. Reversed ones are already voided and need nothing.</div>
         ${orphanRows.map(o=> html`<div class="entry" key=${o.id}>
           <span class=${"dot "+(o.reversed?"c":"d")}></span>
@@ -1771,7 +2004,7 @@
           <div class="amt" style=${{color:o.reversed?'var(--muted)':'var(--debit)'}}>${money(o.amount)}</div>
         </div>`)}
       </div>`}
-      <div class="tiny muted" style=${{margin:"14px 2px 6px",fontWeight:700,textTransform:"uppercase",letterSpacing:".05em"}}>${rows.length} settled bills (oldest first)</div>
+      <div class="seclabel">${rows.length} settled bills (oldest first)</div>
       ${sorted.map(b=>{ const st=stateOf(b); const bad=b.amount<=0;
         return html`<div class="entry" key=${b.id} style=${st.voided?{opacity:.55}:null}>
         <span class=${"dot "+(bad||st.drift!==0?"d":"c")}></span>
@@ -1984,9 +2217,12 @@
     const lowCount=useMemo(()=> items.filter(isLow).length,[items]);
 
     // Dashboard datasets — recomputed whenever live data arrives.
+    // Ranked by what needs attention, not by what there is most of: low items
+    // first, then the smallest quantities. The chart answers "what runs out
+    // next", which is the only reason to look at it before a market run.
     const levels=useMemo(()=> items
-      .map(it=>({ name:it.name||"(item)", qty:num(it.qty), low:isLow(it) }))
-      .sort((a,b)=> b.qty-a.qty).slice(0,8),[items]);
+      .map(it=>({ name:it.name||"(item)", qty:num(it.qty), reorder:num(it.reorder_level), low:isLow(it) }))
+      .sort((a,b)=> (b.low-a.low) || (a.qty-b.qty)).slice(0,8),[items]);
 
     const list=useMemo(()=>{
       const s=q.trim().toLowerCase();
@@ -2045,68 +2281,97 @@
     if(loading) return html`<div class="wrap"><div class="empty"><span class="spin" style=${{borderColor:'var(--line-strong)',borderTopColor:'var(--accent)'}}></span><div style=${{marginTop:10}}>Loading stock…</div></div></div>`;
 
     return html`<div class="wrap">
-      <${InventoryDash} levels=${levels} moves=${moves} live=${live}/>
       <div class="stats">
-        <div class="stat"><div class="k">Stock value</div><div class="v">${money(totalValue)}</div></div>
-        <div class=${"stat"+(lowCount?" warn":"")}><div class="k">Low / out</div><div class="v">${lowCount}</div></div>
+        <div class="stat lead">
+          <div class="k">Stock value</div>
+          <div class="v">${money(totalValue)}</div>
+          <div class="pend">${items.length} item${items.length===1?"":"s"} tracked</div>
+        </div>
+        <div class=${"stat"+(lowCount?" red":"")}>
+          <div class="k">Low or out</div>
+          <div class="v">${lowCount}</div>
+          <div class="pend">${lowCount
+            ? html`<button class="btn ghost sm" style=${{marginTop:2}} onClick=${()=>setFilter("low")}>Show them</button>`
+            : "Everything is above its reorder level"}</div>
+        </div>
+        <div class="stat">
+          <div class="k">Movements on record</div>
+          <div class="v">${moves.length}</div>
+          <div class="pend">Purchases, usage, wastage and corrections</div>
+        </div>
       </div>
 
-      <div class="seg" style=${{marginTop:12}}>
-        <button class=${filter==="all"?"on":""} onClick=${()=>setFilter("all")}>All items (${items.length})</button>
-        <button class=${filter==="low"?"on":""} onClick=${()=>setFilter("low")}>Low stock (${lowCount})</button>
-      </div>
-      <div class="search"><span class="ic"><${Icon} name="search" size=${16}/></span>
-        <input placeholder="Search items / category" value=${q} onChange=${e=>setQ(e.target.value)}/></div>
+      <section class="c7"><${StockLevels} levels=${levels} live=${live}/></section>
+      <aside class="c5">
+        <${StockFlow} moves=${moves}/>
+        ${isAdmin && html`<div class="card" style=${{marginTop:16}}>
+          <div class="hd"><h3>Stock sync</h3>
+            <button class="btn ghost sm" onClick=${()=>{setSync(true);}}><${Icon} name="sync" size=${15}/>Open</button></div>
+          <div class="pad">
+            <div class="tiny muted">Bills settled in the billing app take stock out on their own.
+              Anything that couldn't be applied waits here.</div>
+            <div class="row" style=${{gap:16,marginTop:12}}>
+              <span class=${"pill"+(syncCounts.pending?" low":" ok")}>${syncCounts.pending} bill${syncCounts.pending===1?"":"s"} not synced</span>
+              <span class=${"pill"+(syncCounts.unmapped?" low":" ok")}>${syncCounts.unmapped} line${syncCounts.unmapped===1?"":"s"} unmapped</span>
+            </div>
+          </div>
+        </div>`}
+      </aside>
 
-      <div class="card" style=${{marginTop:12}}>
-        ${list.length===0 ? html`<div class="empty"><${Icon} name="package"/>${items.length?"Nothing matches.":"No items yet. Add your first stock item."}</div>`
+      <div class="card">
+        <div class="hd">
+          <div><h3>Items</h3><div class="sub">Tap a row to record a movement</div></div>
+          <div class="row" style=${{gap:8}}>
+            <div class="seg">
+              <button class=${filter==="all"?"on":""} onClick=${()=>setFilter("all")}>All ${items.length}</button>
+              <button class=${filter==="low"?"on":""} onClick=${()=>setFilter("low")}>Low ${lowCount}</button>
+            </div>
+            <div class="search" style=${{marginTop:0,width:220}}><span class="ic"><${Icon} name="search" size=${16}/></span>
+              <input aria-label="Search items" placeholder="Search items or category" value=${q} onChange=${e=>setQ(e.target.value)}/></div>
+          </div>
+        </div>
+        ${list.length===0 ? html`<div class="empty"><${Icon} name="package"/>${items.length?"Nothing matches this filter":"No items yet — add the first one"}</div>`
         : list.map(it=> html`<div class="lrow" key=${it.id} aria-label=${"Record movement for "+it.name} ...${clickable(()=>setMoveFor(it))}>
             <div class="grow">
-              <div class="row" style=${{gap:7}}><b class="ell">${it.name}</b>
-                ${isLow(it)? html`<span class="pill low">low</span>`: html`<span class="pill ok">ok</span>`}</div>
-              <div class="tiny muted ell">${it.category?it.category+" · ":""}${it.cost_price?money(it.cost_price)+"/"+(it.unit||"unit"):""}${num(it.reorder_level)>0?" · reorder @ "+num(it.reorder_level):""}</div>
+              <div class="row" style=${{gap:10}}><b class="ell">${it.name}</b>
+                ${isLow(it) && html`<span class="pill low">low</span>`}</div>
+              <div class="tiny muted ell">${it.category?it.category+" · ":""}${it.cost_price?money(it.cost_price)+" per "+(it.unit||"unit"):""}${num(it.reorder_level)>0?" · reorder at "+num(it.reorder_level):""}</div>
             </div>
             <div style=${{textAlign:"right"}}>
               <div class="amt" style=${{color:isLow(it)?'var(--debit)':'var(--ink)'}}>${num(it.qty)}</div>
               <div class="tiny muted">${it.unit||"units"}</div>
             </div>
-            <button class="btn ghost sm" aria-label=${"Edit "+it.name} style=${{width:44,height:44,padding:0,display:"grid",placeItems:"center"}} onClick=${(e)=>{e.stopPropagation();setEdit(it);}}><${Icon} name="pencil" size=${16}/></button>
+            <button class="iconbtn" aria-label=${"Edit "+it.name} onClick=${(e)=>{e.stopPropagation();setEdit(it);}}><${Icon} name="pencil" size=${16}/></button>
           </div>`)}
       </div>
 
-      ${isAdmin && html`<div class="card" style=${{marginTop:12}}><div class="hd"><h3>Stock sync</h3>
-        <button class="btn ghost sm" onClick=${()=>{setSync(true);}}>Open</button></div>
-        <div class="pad" style=${{paddingTop:0}}>
-          <div class="tiny muted">Bills settled in the billing app deduct stock automatically. Anything that couldn't be applied waits here.</div>
-          <div class="row" style=${{gap:8,marginTop:8}}>
-            <span class=${"pill"+(syncCounts.pending?" low":" ok")}>${syncCounts.pending} bill${syncCounts.pending===1?"":"s"} not synced</span>
-            <span class=${"pill"+(syncCounts.unmapped?" low":" ok")}>${syncCounts.unmapped} line${syncCounts.unmapped===1?"":"s"} unmapped</span>
+      <div class="card">
+        <div class="hd">
+          <div><h3>Stock moves</h3>
+            <div class="sub">${moves.length>MOVES_PAGE_SIZE?("Page "+(mvSafePage+1)+" of "+mvTotalPages):"Most recent first"}</div></div>
+          <div class="row" style=${{gap:6}}>
+            ${moves.length>0 && html`<button class="btn ghost sm" onClick=${exportMoves} title="Download as .xlsx">
+              <${Icon} name="download" size=${15}/>Export</button>`}
+            <button class="btn ghost sm" onClick=${()=>setHistory(true)}>View all</button>
           </div>
         </div>
-      </div>`}
-
-      <div class="card"><div class="hd">
-        <h3>Stock moves${moves.length>MOVES_PAGE_SIZE?(" · page "+(mvSafePage+1)+"/"+mvTotalPages):""}</h3>
-        <div class="row" style=${{gap:6}}>
-          ${moves.length>0 && html`<button class="btn ghost sm" onClick=${exportMoves} title="Download as Excel (.xlsx)"><${Icon} name="download" size=${16}/>Export</button>`}
-          <button class="btn ghost sm" onClick=${()=>setHistory(true)}>View all</button>
-        </div></div>
-        ${mvPageItems.map(mv=> html`<${MoveRow} key=${mv.id} mv=${mv} items=${items}/>`)}
+        <div class="pad" style=${{paddingTop:4,paddingBottom:4}}>
+          ${mvPageItems.map(mv=> html`<${MoveRow} key=${mv.id} mv=${mv} items=${items}/>`)}
+        </div>
         ${moves.length===0 && html`<div class="empty"><${Icon} name="folder"/>No movements recorded</div>`}
         ${moves.length>MOVES_PAGE_SIZE && html`<div class="pager">
-          <button class="btn ghost sm" disabled=${mvSafePage===0} onClick=${()=>setMvPage(Math.max(0,mvSafePage-1))}>← Prev</button>
+          <button class="btn ghost sm" disabled=${mvSafePage===0} onClick=${()=>setMvPage(Math.max(0,mvSafePage-1))}>Previous</button>
           <div class="pgnums">
             ${mvPageBtns.map(p=> html`<button key=${p} class=${"pgn"+(p===mvSafePage?" on":"")} onClick=${()=>setMvPage(p)}>${p+1}</button>`)}
           </div>
-          <button class="btn ghost sm" disabled=${mvSafePage>=mvTotalPages-1 && !mvHasMore} onClick=${()=>setMvPage(Math.min(mvTotalPages-1,mvSafePage+1))}>Next →</button>
+          <button class="btn ghost sm" disabled=${mvSafePage>=mvTotalPages-1 && !mvHasMore} onClick=${()=>setMvPage(Math.min(mvTotalPages-1,mvSafePage+1))}>Next</button>
         </div>`}
-        ${mvFetchingOlder && html`<div class="tiny muted" style=${{textAlign:"center",padding:"0 14px 12px"}}>
-          <span class="spin" style=${{borderColor:'var(--line-strong)',borderTopColor:'var(--accent)',width:12,height:12}}></span> Loading older moves…
-        </div>`}
+        ${mvFetchingOlder && html`<div class="tiny muted" style=${{textAlign:"center",padding:"0 14px 14px"}}>
+          <span class="spin" style=${{width:12,height:12}}></span> Loading older moves</div>`}
       </div>
-    </div>
 
-    <div class="fab"><button class="btn" onClick=${()=>setEdit({})}><${Icon} name="plus"/>New item</button></div>
+      <div class="fab"><button class="btn accent" onClick=${()=>setEdit({})}><${Icon} name="plus" size=${17}/>New item</button></div>
+    </div>
 
     ${edit && html`<${ItemSheet} item=${edit} me=${me}
         onClose=${()=>setEdit(null)} onSaved=${()=>{setEdit(null);load();}}/>`}
@@ -2606,7 +2871,7 @@
 
         <div class="card" style=${{marginTop:14}}><div class="hd"><h3>Existing mappings (${maps.length})</h3></div>
           ${maps.length===0
-            ? html`<div class="empty">No mappings yet.</div>`
+            ? html`<div class="empty">No mappings yet</div>`
             : maps.map(m=> html`<div class="entry" key=${m.id}>
                 <div class="grow">
                   <div><b class="ell">${m.menu_name}</b></div>
@@ -2637,7 +2902,7 @@
           </div>`;
         })}
 
-        <div class="tiny muted" style=${{margin:"16px 2px 6px",fontWeight:700,textTransform:"uppercase",letterSpacing:".05em"}}>Categories actually on bills</div>
+        <div class="seclabel">Categories actually on bills</div>
         <p class="tiny muted" style=${{margin:"0 2px 8px"}}>
           The exact <code>category</code> strings found on recent settled bills. A bill only deducts when its string matches an armed name after normalising (lowercase, trimmed, single spaces) — so "Cold Drink" and "Cold Drinks" are different categories, and a near-miss here is why a bill can settle without deducting anything.
         </p>
@@ -2663,7 +2928,7 @@
         ${allCats.length>0 && catList.filter(c=>!c.orphan).length===0 && html`<div class="banner net" style=${{marginTop:10}}>
           <b>mh_categories read, but no names could be pulled out of its <code>list</code> column.</b><br/>
           <span class="tiny">First row looks like: <code>${(()=>{ try{ return JSON.stringify(allCats[0]).slice(0,220); }catch(e){ return "(unreadable)"; } })()}</code></span><br/>
-          <span class="tiny">Send me that and I'll wire the exact shape.</span>
+          <span class="tiny">Copy that line and send it to whoever maintains the app.</span>
         </div>`}
         <div class="tiny muted" style=${{margin:"12px 2px"}}>
           ${allCats.length
