@@ -2377,13 +2377,95 @@
         onClose=${()=>setEdit(null)} onSaved=${()=>{setEdit(null);load();}}/>`}
     ${moveFor && html`<${MoveSheet} item=${moveFor} me=${me}
         onClose=${()=>setMoveFor(null)} onSaved=${()=>{setMoveFor(null);load();}}/>`}
-    ${history && html`<${Sheet} onClose=${()=>setHistory(false)} title="Stock movement history">
-        ${moves.length===0? html`<div class="empty">No movements</div>`
-          : moves.map(mv=> html`<${MoveRow} key=${mv.id} mv=${mv} items=${items}/>`)}
-      </${Sheet}>`}
+    ${history && html`<${MoveHistorySheet} items=${items} onClose=${()=>setHistory(false)}/>`}
     ${sync && html`<${StockSyncSheet} items=${items} me=${me}
         onClose=${()=>setSync(false)} onChanged=${()=>{load();loadSyncCounts();}}/>`}
     `;
+  }
+
+  /* ---------------------------------------------------------------------
+     Full movement history, one month at a time.
+
+     The card on the page pages through the most recent moves; this reads a
+     whole month straight from the server instead, so stepping back a year
+     costs one query rather than pulling every row since. Months are keyed on
+     move_date, the business date both the app and the bill-sync RPC always
+     write, so a move recorded late still files under the day it happened.
+     --------------------------------------------------------------------- */
+  const monthStart = (m)=> m+"-01";
+  const monthEnd = (m)=>{ const p=m.split("-"); return localISO(new Date(Number(p[0]), Number(p[1]), 0)); };
+  const shiftMonth = (m,by)=>{ const p=m.split("-"); const d=new Date(Number(p[0]), Number(p[1])-1+by, 1); return localISO(d).slice(0,7); };
+
+  function MoveHistorySheet({items,onClose}){
+    const thisMonth = localISO(new Date()).slice(0,7);
+    const [month,setMonth]=useState(thisMonth);
+    const [rows,setRows]=useState([]);
+    const [busy,setBusy]=useState(true);
+    const [err,setErr]=useState("");
+
+    // 24 months back is the whole life of this book and then some; a month
+    // with nothing in it still opens, and says so.
+    const monthOpts=useMemo(()=>{
+      const out=[]; for(let i=0;i<24;i++) out.push(shiftMonth(thisMonth,-i));
+      // Previous keeps stepping past the two-year list, so an older book is
+      // still reachable; whatever month that lands on joins the list.
+      if(out.indexOf(month)<0){ out.push(month); out.sort().reverse(); }
+      return out;
+    },[thisMonth,month]);
+
+    useEffect(()=>{
+      let dead=false;
+      setBusy(true); setErr("");
+      (async()=>{
+        const { data, error } = await sb.from("mh_stock_moves").select("*")
+          .gte("move_date", monthStart(month))
+          .lte("move_date", monthEnd(month))
+          .order("move_date",{ascending:false})
+          .order("created_at",{ascending:false})
+          .limit(2000);
+        if(dead) return;
+        if(error){ setErr(error.message||"Couldn't load that month"); setRows([]); }
+        else setRows(data||[]);
+        setBusy(false);
+      })();
+      return ()=>{ dead=true; };
+    },[month]);
+
+    const totals=useMemo(()=>{
+      let inQ=0, outQ=0;
+      rows.forEach(mv=>{ const q=num(mv.qty);
+        if(mv.move_type==="in") inQ+=q;
+        else if(mv.move_type==="out"||mv.move_type==="waste") outQ+=q;
+        else if(mv.move_type==="adjust"){ if(q>=0) inQ+=q; else outQ+=Math.abs(q); } });
+      return { inQ, outQ };
+    },[rows]);
+
+    const atLatest = month>=thisMonth;
+
+    return html`<${Sheet} onClose=${onClose} title="Stock movement history">
+      <div class="between" style=${{marginTop:4}}>
+        <button class="btn ghost sm" aria-label="Previous month"
+          onClick=${()=>setMonth(m=>shiftMonth(m,-1))}>Previous</button>
+        <select aria-label="Month" value=${month} onChange=${e=>setMonth(e.target.value)}
+          style=${{width:"auto",flex:1,margin:"0 8px"}}>
+          ${monthOpts.map(m=> html`<option key=${m} value=${m}>${monthLabel(m)}</option>`)}
+        </select>
+        <button class="btn ghost sm" disabled=${atLatest} aria-label="Next month"
+          onClick=${()=>setMonth(m=>shiftMonth(m,1))}>Next</button>
+      </div>
+
+      ${err && html`<div class="banner" role="alert" style=${{marginTop:12}}>
+        <${Icon} name="alert" size=${15}/><span>${err}</span></div>`}
+
+      ${busy
+        ? html`<div class="empty"><span class="spin"></span><div style=${{marginTop:10}}>Loading ${monthLabel(month)}</div></div>`
+        : rows.length===0
+          ? html`<div class="empty"><${Icon} name="folder"/>Nothing moved in ${monthLabel(month)}</div>`
+          : html`<div>
+              <div class="seclabel">${rows.length} movement${rows.length===1?"":"s"} · ${totals.inQ} in · ${totals.outQ} out</div>
+              ${rows.map(mv=> html`<${MoveRow} key=${mv.id} mv=${mv} items=${items}/>`)}
+            </div>`}
+    </${Sheet}>`;
   }
 
   const MOVE_META={ in:["+","c","Purchase / in"], out:["−","d","Used / out"], waste:["−","d","Wastage"], adjust:["±","","Adjustment"] };

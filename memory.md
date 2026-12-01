@@ -164,6 +164,22 @@ or derive qty from the sum of `mh_stock_moves`.
 
 ## ACTIONS TAKEN (newest first)
 
+### 2026-12-01 (later)
+- **Inventory “View all” now pages the stock-move history by month.**
+  Was: one sheet dumping every move already loaded in the page window
+  (capped by `mvLimit`, so older months were simply missing).
+  Now: `MoveHistorySheet` queries one month straight from the server
+  (`move_date` between the first and last of the month, ordered newest
+  first, limit 2000) with Previous / Next buttons and a month dropdown,
+  plus a per-month count and in/out totals.
+  - Keyed on `move_date`, not `created_at`: both the app (MoveSheet) and
+    the bill-sync RPC `mh_apply_bill_stock` always write it, so a move
+    entered late still files under the day it happened.
+  - Previous steps past the 24-month dropdown list, so an older book stays
+    reachable; the month it lands on joins the list.
+  - The Stock moves card on the page is unchanged (10 per page, chunked).
+
+
 ### 2026-12-01
 - **Whole web UI redesigned (unslop pass). Features, data flow and SQL are
   untouched; what changed is every size, colour, word and layout decision.**
