@@ -164,6 +164,49 @@ or derive qty from the sum of `mh_stock_moves`.
 
 ## ACTIONS TAKEN (newest first)
 
+### 2026-12-14
+- **Ported the ledger / inventory business logic the Android app had and the
+  web app did not** (source: `elearning-hue/inventory_android_app`, HEAD
+  `e3a441b`). Six features, all in `index.html`:
+  1. **Split an entry across collectors.** One settled income entry, two or
+     more people who each took part of it. Posts one settled
+     `source="split"` income child per share (`ref` = parent id,
+     `settled_by` = that collector) on the parent's own date. The shares
+     must add up to the parent exactly — the parent stops counting the
+     moment the first child lands, so a short split would quietly rewrite
+     the day's takings. Admin only (it credits other people).
+  2. **Split parents drop out of every total.** `splitParentIds` is derived
+     from the children's `ref`, so the parent row is never mutated;
+     `countsEntry` excludes it, exactly like a reversed row. The row stays
+     visible, dimmed, marked "split — shares count instead".
+     Partial payment and reversal are refused on a split parent (both would
+     post against money it no longer carries) — undo the split first.
+  3. **Undo split**: hard-deletes `ref=<parent> AND source="split"`, which
+     is why the parent is never rewritten in the first place.
+  4. **Admin edit of description + category** on an existing entry. Wording
+     and category only: a wrong amount or date is still corrected by
+     reversing, so the original stays on the record.
+  5. **Cash in hand** report (button on the Net tile): settled income per
+     collector under whatever filter is in force.
+  6. **Who owes** report (button on the Unsettled tile): unsettled income
+     grouped by customer, bill rows matched back through `ref` for the name,
+     bill number and phone, with a `wa.me` reminder link where a phone is
+     known. `billRows` now carries `phone` for this.
+  7. **Stock take** (Items card header): count the whole shelf in one pass;
+     every row that differs from the book posts one `adjust` move. Rows left
+     alone write nothing.
+- **`recordStockMove(item, {...})` extracted** as the single stock writer —
+  `MoveSheet` and the new stock take both call it, so "adjust sets the
+  quantity and logs the size of the correction" is defined once.
+- Checked against stubbed fixtures in the browser (no console errors): cash
+  in hand total matched the Taken-in tile, Who owes matched the pending
+  figure, a 1,500 + 2,500 split posted two correct children, a stock take of
+  two items wrote `adjust` moves of 2.5 and 3 and set the quantities to the
+  counted figures, and an ordinary purchase move still wrote through the
+  shared writer. Mobile (375) layout of the split sheet checked too.
+- Not ported (not ledger/inventory logic): phone-number sign-in and the
+  Android low-stock notifications.
+
 ### 2026-12-01 (later)
 - **Inventory “View all” now pages the stock-move history by month.**
   Was: one sheet dumping every move already loaded in the page window
