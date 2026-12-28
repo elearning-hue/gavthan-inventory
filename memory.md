@@ -172,7 +172,8 @@ or derive qty from the sum of `mh_stock_moves`.
     person picked. They used `created_at`, so a backdated move looked like
     today's. `created_at` is still written as the record of when it was typed.
   - The movement form opens on Used (was Purchase).
-  - Hero "Full list" shows total received and spent, then both per person
+  - Hero "Full list" shows total received and spent, then each person's net
+    (+ green, − red, highest first) with their received and spent beneath
     (`flowRows`, same settled rows as the tiles).
   - Import from Excel is hidden at 820px and below.
   - On phones: page title is screen-reader only, figures come before the

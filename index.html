@@ -40,7 +40,7 @@
     --line:rgba(16,32,26,.1); --line-strong:rgba(16,32,26,.22);
 
     --accent:#1F6F54; --accent-hi:#185A44; --accent-fg:#FFFFFF;
-    --credit:#17694B; --debit:#B03516; --warn:#765000;
+    --credit:#17694B; --debit:#B03516; --loss:#C62A1E; --warn:#765000;
     --in:#1F6F54; --out:#F26B43; --out-deep:#CF4518;
     --t-in:#CBEBD8; --t-out:#FFD6C8; --t-wait:#FFE594;
     --hero:#1F6F54;
@@ -60,7 +60,7 @@
     --line:rgba(255,255,255,.1); --line-strong:rgba(255,255,255,.24);
 
     --accent:#86DBB7; --accent-hi:#A3E8CA; --accent-fg:#06271B;
-    --credit:#8BE0BC; --debit:#FFA98E; --warn:#FFD466;
+    --credit:#8BE0BC; --debit:#FFA98E; --loss:#FF7466; --warn:#FFD466;
     --in:#55C197; --out:#F27B55; --out-deep:#FF9470;
     --t-in:#1B4636; --t-out:#643322; --t-wait:#4D3E12;
 
@@ -151,12 +151,13 @@
   .board .s7>.card{height:100%}
   .s12{grid-column:1/-1}
   .nav button,.modtab{touch-action:manipulation}   /* a double tap toggles the graphs, it must not zoom */
-  /* received and spent, per person */
-  .flow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:18px;margin-top:14px}
-  .flow>div{display:grid;grid-column:1/-1;grid-template-columns:subgrid;padding:12px 2px;border-top:1px solid var(--line);align-items:baseline}
-  .flow>.fh{border-top:0;padding:4px 2px 8px;font-size:14px;color:var(--muted)}
-  .flow span:not(:first-child){text-align:right;white-space:nowrap}
-  .flow .c{color:var(--credit);font-weight:620} .flow .d{color:var(--debit);font-weight:620}
+  /* net per person; only the net is coloured, so the colour always means ahead or behind */
+  .flow{margin-top:8px}
+  .flow>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 2px;border-top:1px solid var(--line);align-items:baseline}
+  .flow>div:first-child{border-top:0}
+  .flow .facts{grid-column:1/-1;font-size:14px;color:var(--muted)}
+  .flow .net{font-size:19px;font-weight:660;font-stretch:108%;letter-spacing:-.02em;white-space:nowrap;text-align:right}
+  .flow .net.c{color:var(--credit)} .flow .net.d{color:var(--loss)}
   .stack2{display:grid;gap:12px;align-content:start}
 
   .tile{
@@ -1703,7 +1704,7 @@
       settledEntries.forEach(e=>{ const k=creditOf(e)||""; const r=m.get(k)||{who:k,income:0,expense:0};
         r[kindOf(e)]+=num(e.amount); m.set(k,r); });
       return Array.from(m.values()).filter(r=> r.income||r.expense)
-        .sort((a,b)=> (b.income-a.income)||(b.expense-a.expense));
+        .sort((a,b)=> (b.income-b.expense)-(a.income-a.expense));
     },[settledEntries]);
     // Who owes money: unsettled income grouped by customer. Bill-sourced rows
     // are matched back to the bill through `ref` to recover the customer name,
@@ -2195,6 +2196,8 @@
   /* What was received and what was spent under the current filter, in total and
      by the person each settled entry is credited to. */
   function CashSheet({rows,income,expense,period,userMap,onClose}){
+    const netTag=(inc,exp)=>{ const n=Math.round((inc-exp)*100)/100;
+      return html`<span class=${"net"+(n>0?" c":n<0?" d":"")}>${n>0?"+":n<0?"−":""}${abs(n)}</span>`; };
     return html`<${Sheet} onClose=${onClose} title="Received and spent">
       <p class="tiny muted" style=${{margin:"0 2px 10px"}}>Settled entries for ${period}, with any staff or category filter applied</p>
       <div class="stats">
@@ -2204,10 +2207,11 @@
       ${rows.length===0
         ? html`<div class="empty"><${Icon} name="book"/>Nothing received or spent under this filter</div>`
         : html`<div class="flow">
-            <div class="fh"><span>Person</span><span>Received</span><span>Spent</span></div>
+            <div><b>Net, everyone</b>${netTag(income,expense)}</div>
             ${rows.map(r=> html`<div key=${r.who||"__none"}>
               <b class="ell">${r.who?dispName(r.who,userMap):"Unassigned"}</b>
-              <span class="c">${money(r.income)}</span><span class="d">${money(r.expense)}</span>
+              ${netTag(r.income,r.expense)}
+              <div class="facts"><span>Received ${money(r.income)}</span><span>Spent ${money(r.expense)}</span></div>
             </div>`)}
           </div>`}
     </${Sheet}>`;
