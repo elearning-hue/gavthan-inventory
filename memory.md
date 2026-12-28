@@ -164,35 +164,6 @@ or derive qty from the sum of `mh_stock_moves`.
 
 ## ACTIONS TAKEN (newest first)
 
-### 2026-12-28
-- **Every screen restyled around the Paithani sari. Features, queries and SQL
-  untouched; this supersedes the look described under 2026-12-01.**
-  - **Colour.** Green stays dominant, now as peacock cloth (`#0A5047`). Zari
-    gold (`#F0BE55`) is the action colour on cloth and in the dark theme; the
-    light theme keeps green buttons. Rani pink = money out, popti green =
-    money in, kesari = not settled. Light theme is a pista wall, not white.
-    `.cloth` re-points the tokens, so anything placed on it recolours itself.
-  - **Type.** Yatra One (screen titles, the one big figure) and Anek
-    Devanagari (everything else, tabular figures). Both draw Marathi, so the
-    translated UI keeps the same faces.
-  - **Layout.** 122px book spine replaces the 264px sidebar. The stat cards
-    are gone: one cloth band (`.tally`) carries the net or stock value, with
-    in and out drawn to one scale and the unsettled part hatched. The ledger
-    prints each date once per day. Sheets have a sticky cloth header and
-    dialog roles.
-  - **Primary action** sits in the header from 901px up, because the floating
-    button covered figures and the Excel import. It still floats on phones.
-    The offline notice moved beside the date to stay clear of it.
-  - **Motion.** One arrival per load (border weaves, bars draw, cards fade),
-    switched off by `prefers-reduced-motion`.
-  - `themeColors()` returns `var(--...)` strings, so charts recolour when the
-    theme changes without a re-render.
-- Checked in the browser on stubbed data only: both modules at 1440, 1024, 920
-  and 375, light and dark, sign-in, empty state, offline, and the sheets. No
-  console errors, no sideways scroll at 375. Not checked: live Supabase data,
-  a real phone, the Marathi translation on the new layout, the Mapping and
-  Categories tabs of Stock sync.
-
 ### 2026-12-14
 - **Ported the ledger / inventory business logic the Android app had and the
   web app did not** (source: `elearning-hue/inventory_android_app`, HEAD
