@@ -164,6 +164,31 @@ or derive qty from the sum of `mh_stock_moves`.
 
 ## ACTIONS TAKEN (newest first)
 
+### 2026-12-28
+- **Contemporary redesign of every screen.** An earlier attempt the same day
+  (`0379d3d`, a Paithani sari theme) was rejected as not contemporary enough
+  and reverted. Do not bring back heritage or ornamental styling.
+  - **Idea.** A board of flat colour blocks, each colour with one meaning:
+    deep green `#1F6F54` = balance and actions, mint = in, coral = out,
+    yellow = waiting. No borders, shadows or gradients on blocks.
+  - **Type.** Mona Sans, ranked by its width axis. Marathi falls to Anek
+    Devanagari. Tabular figures are off on purpose: Mona's have a slashed
+    zero that read like code.
+  - **Layout.** Top bar with the two books and the page's main action
+    (`PrimaryAction` portals into `#primary-slot`). On phones the books and
+    that action sit in a bottom bar. Filters are in the page head, above the
+    figures they change. The ledger is grouped by day with day totals. Stock
+    is a grid of blocks with a gauge; the notch is the reorder level. Every
+    sheet is now a drawer on the right, or from below on a phone.
+  - **Theme** follows the device until someone picks one (was: always dark).
+- **Cash in hand now uses the same rows as "Taken in"** (`settledEntries`,
+  was `shown`). It sits next to that figure now, and used to read zero as
+  soon as the list was narrowed to unsettled entries.
+- Queries, writes and SQL unchanged.
+- Checked on stubbed data: 1440, 1024 and 375 wide, light and dark, Marathi,
+  sign-in, empty, offline and the drawers. No app console errors. Not
+  checked: live Supabase data, a real phone, Stock sync with real mappings.
+
 ### 2026-12-14
 - **Ported the ledger / inventory business logic the Android app had and the
   web app did not** (source: `elearning-hue/inventory_android_app`, HEAD
