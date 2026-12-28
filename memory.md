@@ -165,6 +165,12 @@ or derive qty from the sum of `mh_stock_moves`.
 ## ACTIONS TAKEN (newest first)
 
 ### 2026-12-28
+- **Phone only (820px and below).** Ledger filters sit directly above the
+  entries. Waiting on payment, Low or out and Stock sync are hidden when they
+  have nothing to report (`.idle`). Stock sync comes right after the hero, and
+  while hidden it opens from a button on Stock moves. Items are 46px rows,
+  low ones first, eight until "Show all". Sync counts reload when the app
+  returns to the front (all sizes).
 - **Phone-first pass, graph toggle, move dates.**
   - Two taps within 400ms on the Ledger or Inventory tab show or hide that
     book's graphs. Remembered per device in `localStorage` (`gh-graphs`).
