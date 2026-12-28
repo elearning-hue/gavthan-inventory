@@ -4,6 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#EDF1EE"/>
+<script>
+  // This device chose the earlier look: go there before anything is drawn.
+  try{ if(localStorage.getItem("gh-look")==="classic") location.replace("classic.html"+location.search+location.hash); }catch(e){}
+</script>
 <title>Gavthan Manager — Ledger &amp; Inventory</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
 <link rel="icon" type="image/png" sizes="any" href="favicon.png"/>
@@ -459,6 +463,7 @@
     .nav{display:none}
     .av{display:none}
     .offline span{display:none}
+    .topbar:has(.offline) .brand{font-size:0}   /* the notice needs the room; the crest stays */
     .offline{margin-left:4px;font-size:13px;padding:5px 9px}
     .page{padding:0 12px;gap:10px}
     .board,.items,.notes,.stack2{gap:10px}
@@ -745,6 +750,7 @@
     folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
     trend:'<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/>',
     pencil:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+    palette:'<circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2a10 10 0 0 0 0 20c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1a1.6 1.6 0 0 1 1.6-1.7h2A5.6 5.6 0 0 0 22 10.9C22 6 17.5 2 12 2z"/>',
     languages:'<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
     alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
     clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -800,6 +806,9 @@
 
   /* ---------- theme (light / dark) ---------- */
   const getTheme = ()=> window.__theme();
+  // Two looks, two pages, one database. The choice is kept on this device;
+  // index.html sends a device that chose the earlier look on to classic.html.
+  const switchLook = (look,page)=>{ try{ localStorage.setItem("gh-look",look); }catch(e){} location.href=page; };
   const applyTheme = (t)=>{ window.__paint(t); try{ localStorage.setItem("gh-theme",t); }catch(e){} };
 
   /* ---------- language toggle (English <-> Marathi via Google Translate) ---------- */
@@ -1212,6 +1221,8 @@
         <button class=${"theme-toggle notranslate"+(lang==="mr"?" on":"")}
           aria-label=${lang==="mr"?"Switch to English":"Translate to Marathi"}
           title=${lang==="mr"?"English":"मराठी"} onClick=${toggleLang}><${Icon} name="languages" size=${17}/></button>
+        <button class="theme-toggle" aria-label="Switch to the earlier look" title="Switch to the earlier look" onClick=${()=>switchLook("classic","classic.html")}>
+          <${Icon} name="palette" size=${17}/></button>
         <button class="theme-toggle" aria-label=${"Switch to "+(theme==="dark"?"light":"dark")+" theme"}
           title=${"Switch to "+(theme==="dark"?"light":"dark")+" theme"} onClick=${toggle}>
           <${Icon} name=${theme==="dark"?"sun":"moon"} size=${17}/></button>

@@ -165,6 +165,12 @@ or derive qty from the sum of `mh_stock_moves`.
 ## ACTIONS TAKEN (newest first)
 
 ### 2026-12-28
+- **Two looks, switchable.** The palette button in the header moves between
+  the new look (`index.html`, the default) and the earlier one
+  (`classic.html`, the page `main` had at `25ee6ff`). Saved per device in
+  `localStorage` (`gh-look`). They are separate files because the markup
+  differs, not only the CSS: **a business-logic change must go in both.**
+  Classic got one fix, stock moves dated by `move_date`, so both agree.
 - **Phone only (820px and below).** Ledger filters sit directly above the
   entries. Waiting on payment, Low or out and Stock sync are hidden when they
   have nothing to report (`.idle`). Stock sync comes right after the hero, and
