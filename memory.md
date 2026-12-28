@@ -164,6 +164,61 @@ or derive qty from the sum of `mh_stock_moves`.
 
 ## ACTIONS TAKEN (newest first)
 
+### 2026-12-28
+- **Two looks, switchable.** The palette button in the header moves between
+  the new look (`index.html`, the default) and the earlier one
+  (`classic.html`, the page `main` had at `25ee6ff`). Saved per device in
+  `localStorage` (`gh-look`). They are separate files because the markup
+  differs, not only the CSS: **a business-logic change must go in both.**
+  Classic got one fix, stock moves dated by `move_date`, so both agree.
+- **Phone only (820px and below).** Ledger filters sit directly above the
+  entries. Waiting on payment, Low or out and Stock sync are hidden when they
+  have nothing to report (`.idle`). Stock sync comes right after the hero, and
+  while hidden it opens from a button on Stock moves. Items are 46px rows,
+  low ones first, eight until "Show all". Sync counts reload when the app
+  returns to the front (all sizes).
+- **Phone-first pass, graph toggle, move dates.**
+  - Two taps within 400ms on the Ledger or Inventory tab show or hide that
+    book's graphs. Remembered per device in `localStorage` (`gh-graphs`).
+  - Stock moves are listed, charted and dated by `move_date`, the date the
+    person picked. They used `created_at`, so a backdated move looked like
+    today's. `created_at` is still written as the record of when it was typed.
+  - The movement form opens on Used (was Purchase).
+  - Hero "Full list" shows total received and spent, then each person's net
+    (+ green, − red, highest first) with their received and spent beneath
+    (`flowRows`, same settled rows as the tiles).
+  - Import from Excel is hidden at 820px and below.
+  - On phones: page title is screen-reader only, figures come before the
+    graph, tiles and items are shorter, low stock and sync share a row.
+- **Phone hero shortened, dark theme made neutral.** The phone hero showed one
+  name per row and filled half the screen; the top three now sit side by side.
+  Dark surfaces, text and lines are plain greys (were green-tinted), so green
+  only appears where it means something. The meter hatch and drawer footer
+  fade, the last two gradients, are flat now.
+- **Contemporary redesign of every screen.** An earlier attempt the same day
+  (`0379d3d`, a Paithani sari theme) was rejected as not contemporary enough
+  and reverted. Do not bring back heritage or ornamental styling.
+  - **Idea.** A board of flat colour blocks, each colour with one meaning:
+    deep green `#1F6F54` = balance and actions, mint = in, coral = out,
+    yellow = waiting. No borders, shadows or gradients on blocks.
+  - **Type.** Mona Sans, ranked by its width axis. Marathi falls to Anek
+    Devanagari. Tabular figures are off on purpose: Mona's have a slashed
+    zero that read like code.
+  - **Layout.** Top bar with the two books and the page's main action
+    (`PrimaryAction` portals into `#primary-slot`). On phones the books and
+    that action sit in a bottom bar. Filters are in the page head, above the
+    figures they change. The ledger is grouped by day with day totals. Stock
+    is a grid of blocks with a gauge; the notch is the reorder level. Every
+    sheet is now a drawer on the right, or from below on a phone.
+  - **Theme** follows the device until someone picks one (was: always dark).
+- **Cash in hand now uses the same rows as "Taken in"** (`settledEntries`,
+  was `shown`). It sits next to that figure now, and used to read zero as
+  soon as the list was narrowed to unsettled entries.
+- Queries, writes and SQL unchanged.
+- Checked on stubbed data: 1440, 1024 and 375 wide, light and dark, Marathi,
+  sign-in, empty, offline and the drawers. No app console errors. Not
+  checked: live Supabase data, a real phone, Stock sync with real mappings.
+
 ### 2026-12-14
 - **Ported the ledger / inventory business logic the Android app had and the
   web app did not** (source: `elearning-hue/inventory_android_app`, HEAD
