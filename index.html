@@ -149,6 +149,14 @@
   .board>*{min-width:0}
   .s3{grid-column:span 3} .s4{grid-column:span 4} .s5{grid-column:span 5} .s7{grid-column:span 7}
   .board .s7>.card{height:100%}
+  .s12{grid-column:1/-1}
+  .nav button,.modtab{touch-action:manipulation}   /* a double tap toggles the graphs, it must not zoom */
+  /* received and spent, per person */
+  .flow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:18px;margin-top:14px}
+  .flow>div{display:grid;grid-column:1/-1;grid-template-columns:subgrid;padding:12px 2px;border-top:1px solid var(--line);align-items:baseline}
+  .flow>.fh{border-top:0;padding:4px 2px 8px;font-size:14px;color:var(--muted)}
+  .flow span:not(:first-child){text-align:right;white-space:nowrap}
+  .flow .c{color:var(--credit);font-weight:620} .flow .d{color:var(--debit);font-weight:620}
   .stack2{display:grid;gap:12px;align-content:start}
 
   .tile{
@@ -436,6 +444,12 @@
     .dayhd .day{grid-column:1/2}
     .lt-desc .sub{display:block}
   }
+  /* graphs put away: the balance takes the row, figure left and names right */
+  @media (min-width:821px){
+    .tile.hero.s12{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:40px;min-height:0}
+    .tile.hero.s12 .fig{font-size:clamp(42px,8cqi,80px);margin:10px 0 0}
+    .tile.hero.s12 .who{grid-column:2;grid-row:1/3;margin:0}
+  }
   @media (max-width:820px){
     .app{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     h1{font-size:32px}
@@ -446,7 +460,9 @@
     .offline{margin-left:4px;font-size:13px;padding:5px 9px}
     .page{padding:0 12px;gap:10px}
     .board,.items,.notes,.stack2{gap:10px}
-    .pagehd{padding:12px 4px 4px}
+    .pagehd{padding:2px 0 0}
+    /* the bar below already names the page; kept for screen readers */
+    .pagehd h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
     .filters{width:100%}
     .filters .seg{flex:1 1 100%}
     .filters .main1{flex:1 1 0;min-width:0;max-width:none}
@@ -459,12 +475,37 @@
     input,select,textarea{font-size:16px;min-height:44px}
 
     .s4.in,.s4.out{grid-column:span 6}
-    .s4.wait,.inv .s3,.inv .s4{grid-column:1/-1}
-    .tile{padding:16px;min-height:140px}
+    .board>.s4:not(.in):not(.out){grid-column:1/-1}
+    .inv .board>.s3,.inv .board>.s4:not(.in):not(.out),.inv .board>.s4{grid-column:span 6}
+    /* figures first, the graph after them */
+    .board>.hero{order:-2} .board>.s4.in,.board>.s4.out{order:-1}
+    .inv .board>.tile{order:0}
+    .tile{padding:14px 16px;min-height:0}
+    .tile .fig{margin:6px 0 4px} .fig.n0{font-size:34px}
+    .tile .foot{padding-top:10px}
+    .meter{height:8px}
+    /* waiting on payment: count, words and buttons in two lines, not four */
+    .page:not(.inv) .board>.s4:not(.in):not(.out){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
+    .page:not(.inv) .board>.s4:not(.in):not(.out)>.k{grid-column:2;grid-row:1;align-self:end}
+    .page:not(.inv) .board>.s4:not(.in):not(.out)>.n0{grid-column:1;grid-row:1/3;margin:0;min-width:1.1em}
+    .page:not(.inv) .board>.s4:not(.in):not(.out)>.note{grid-column:2;grid-row:2;align-self:start}
+    .page:not(.inv) .board>.s4:not(.in):not(.out)>.foot{grid-column:1/-1;margin:0}
+    .page:not(.inv) .board>.s4:not(.in):not(.out)>.foot .btn{flex:1}
+    /* low stock and stock sync side by side; the items below already list low ones first */
+    .inv .board>.s3 .who>div:not(.whd),.inv .board>.s4 .who>div:not(.whd),.inv .board>.s3 .whd>span,.inv .board>.s4 .whd>span{display:none}
+    .inv .board>.s3 .whd,.inv .board>.s4 .whd{min-height:0;padding:10px 0 0}
+    .inv .board>.s3 .whd .btn,.inv .board>.s4 .whd .btn{flex:1}
+    .card .hd .btn[title^="Download"]{font-size:0;gap:0;width:42px;padding:0;justify-content:center}   /* icon only, so the row fits */
+    .card .hd>.row:has(>[title^="Download"]){flex-wrap:nowrap}
+    .card .hd>.row:has(>[title^="Download"]) .seg{flex:1 1 0;min-width:0}
+    .card .hd>.row:has(>[title^="Download"]) .seg button{flex:1;padding:0 6px}
+    .graph .hd .sub{display:none}
+    .graph .hd{padding-bottom:8px}
+    .strip.xls,.notes:not(:has(>.strip:not(.xls))){display:none}   /* spreadsheets are desk work */
     .tile .k{font-size:14px} .tile .note{font-size:13px}
     /* kept short so the day's figures start on the first screen: the three
        names sit side by side instead of one per row */
-    .hero{padding:14px 16px}
+    .tile.hero{padding:14px 16px}
     .hero:empty{min-height:181px}
     .tile.hero{display:flex}
     .tile.hero .fig{font-size:clamp(30px,10cqi,44px);margin:4px 0 6px}
@@ -477,12 +518,14 @@
     .card .hd>.row{width:100%;flex-wrap:wrap}
     .pad{padding:14px 16px 16px}
     .strip{padding:14px 16px;border-radius:14px}
-    .chart-wrap{height:220px}
+    .chart-wrap{height:190px}
     .secthd{padding:14px 4px 2px}
     .secthd>.row{width:100%;flex-wrap:wrap}
     .secthd .search{flex:1 1 160px;width:auto}
     .items{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .item{min-height:156px;padding:14px}
+    .item{min-height:132px;padding:12px 14px}
+    .item .iconbtn{width:44px;height:44px;top:2px;right:2px}
+    .item .q{font-size:30px;margin:4px 0 12px}
     .item .m{flex-direction:column;gap:0}
 
     .lthead{display:none}
@@ -957,7 +1000,7 @@
     const activity=useMemo(()=>{
       const def=periodDef(period); const { buckets, map, unit }=chartBuckets(def);
       buckets.forEach(b=>{ b.in=0; b.out=0; });
-      moves.forEach(mv=>{ const b=map[bucketKey(mv.created_at||mv.move_date, unit)]; if(!b) return;
+      moves.forEach(mv=>{ const b=map[bucketKey(mv.move_date||mv.created_at, unit)]; if(!b) return;
         const qy=num(mv.qty);
         if(mv.move_type==="in") b.in+=qy;
         else if(mv.move_type==="out"||mv.move_type==="waste") b.out+=qy;
@@ -1032,6 +1075,22 @@
     const [module,setModule]=useState("ledger");
     const [online,setOnline]=useState(navigator.onLine);
     const toastEl=useToast();
+    // Each book's graphs can be put away. Two quick taps on its tab toggle
+    // them; the choice is remembered on this device.
+    const [graphs,setGraphs]=useState(readGraphs);
+    const lastTap=useRef({id:"",at:0});
+    function tapTab(id,label){
+      const now=Date.now(), twice=lastTap.current.id===id && now-lastTap.current.at<400;
+      lastTap.current=twice?{id:"",at:0}:{id,at:now};
+      setModule(id);
+      if(!twice) return;
+      const next={...graphs,[id]:!graphs[id]};
+      setGraphs(next);
+      try{ localStorage.setItem("gh-graphs",JSON.stringify(next)); }catch(e){}
+      toast(next[id]?"Graphs shown":"Graphs hidden. Double-tap "+label+" to bring them back.");
+      if(next[id]) setTimeout(()=>{ const el=document.querySelector(".graph");
+        if(el) el.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}); },80);
+    }
 
     useEffect(()=>{
       const on=()=>setOnline(true), off=()=>setOnline(false);
@@ -1069,13 +1128,13 @@
 
     return html`
       <div class="app">
-        <${Header} me=${me} module=${module} setModule=${setModule} online=${online}/>
+        <${Header} me=${me} module=${module} tapTab=${tapTab} graphs=${graphs} online=${online}/>
         <main>
-          ${module==="ledger" ? html`<${Ledger} me=${me} online=${online}/>` : html`<${Inventory} me=${me} online=${online}/>`}
+          ${module==="ledger" ? html`<${Ledger} me=${me} online=${online} graphs=${graphs.ledger}/>` : html`<${Inventory} me=${me} online=${online} graphs=${graphs.inventory}/>`}
         </main>
         <nav class="modtabs" aria-label="Books">
           ${MODULES.map(m=> html`<button key=${m[0]} class=${"modtab"+(module===m[0]?" on":"")}
-            aria-current=${module===m[0]?"page":undefined} onClick=${()=>setModule(m[0])}>
+            aria-current=${module===m[0]?"page":undefined} title=${"Double-click to "+(graphs[m[0]]?"hide":"show")+" graphs"} onClick=${()=>tapTab(m[0],m[1])}>
             <${Icon} name=${m[2]} size=${21}/>${m[1]}</button>`)}
         </nav>
       </div>
@@ -1084,11 +1143,11 @@
   }
 
   // The blocks are on the page before their figures are, so nothing jumps.
-  function BoardLoading({title}){
+  function BoardLoading({title,graphs=true}){
     return html`<div class="page waiting" aria-busy="true" aria-label=${"Loading "+title}>
       <div class="pagehd"><h1>${title}</h1></div>
       <div class="board">
-        <div class="tile hero s5"></div><div class="tile s7"></div>
+        <div class=${"tile hero "+(graphs?"s5":"s12")}></div>${graphs && html`<div class="tile s7"></div>`}
         <div class="tile in s4"></div><div class="tile out s4"></div><div class="tile wait s4"></div>
       </div>
     </div>`;
@@ -1106,13 +1165,15 @@
   // The two books this app keeps: in the top bar on a desktop, in the bar
   // along the bottom on a phone.
   const MODULES=[["ledger","Ledger","book"],["inventory","Inventory","package"]];
+  const readGraphs=()=>{ let g={}; try{ g=JSON.parse(localStorage.getItem("gh-graphs"))||{}; }catch(e){}
+    return { ledger:g.ledger!==false, inventory:g.inventory!==false }; };
   const userInitials = (me)=>{
     const n=(me&&(me.display_name||me.email))||'';
     const parts=String(n).replace(/@.*$/,'').split(/[\s._-]+/).filter(Boolean);
     return ((parts[0]||'')[0]||'G').toUpperCase()+((parts[1]||'')[0]||'').toUpperCase();
   };
 
-  function Header({me,module,setModule,online}){
+  function Header({me,module,tapTab,graphs,online}){
     const [theme,setTheme]=useState(getTheme());
     const [lang,setLang]=useState(getLang());
     function toggle(){ const n=theme==="dark"?"light":"dark"; setTheme(n); applyTheme(n); }
@@ -1123,7 +1184,7 @@
       <div class="brand notranslate"><img class="crest" src="favicon.svg" alt=""/>${CFG.hotelName||"Gavthan"}</div>
       <nav class="nav" aria-label="Books">
         ${MODULES.map(m=> html`<button key=${m[0]} class=${module===m[0]?"on":""}
-          aria-current=${module===m[0]?"page":undefined} onClick=${()=>setModule(m[0])}>${m[1]}</button>`)}
+          aria-current=${module===m[0]?"page":undefined} title=${"Double-click to "+(graphs[m[0]]?"hide":"show")+" graphs"} onClick=${()=>tapTab(m[0],m[1])}>${m[1]}</button>`)}
       </nav>
       ${!online && html`<span class="offline" role="status">Offline<span>, nothing will save</span></span>`}
       <div class="topacts">
@@ -1209,7 +1270,7 @@
     const d=new Date(s); return isNaN(d)?"":(d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()));
   }
 
-  function Ledger({me,online}){
+  function Ledger({me,online,graphs}){
     const arrive=useArrival();
     const meEmail = (me && me.email) || "staff";
     const isAdmin = !!(me && me.role==="admin");
@@ -1635,6 +1696,15 @@
       return Array.from(m.entries()).map(a=>({ who:a[0], total:a[1] }))
         .filter(r=> r.total!==0).sort((a,b)=> b.total-a.total);
     },[settledEntries]);
+    // Everyone who received or spent money, from the same settled rows as the
+    // "Taken in" and "Paid out" tiles, so both columns add up to them.
+    const flowRows=useMemo(()=>{
+      const m=new Map();
+      settledEntries.forEach(e=>{ const k=creditOf(e)||""; const r=m.get(k)||{who:k,income:0,expense:0};
+        r[kindOf(e)]+=num(e.amount); m.set(k,r); });
+      return Array.from(m.values()).filter(r=> r.income||r.expense)
+        .sort((a,b)=> (b.income-a.income)||(b.expense-a.expense));
+    },[settledEntries]);
     // Who owes money: unsettled income grouped by customer. Bill-sourced rows
     // are matched back to the bill through `ref` to recover the customer name,
     // bill number and phone; anything else falls back to its own description.
@@ -1654,7 +1724,7 @@
       return Array.from(g.values()).sort((a,b)=> b.total-a.total);
     },[shown,billRows,splitParentIds]);
 
-    if(loading) return html`<${BoardLoading} title="Ledger"/>`;
+    if(loading) return html`<${BoardLoading} title="Ledger" graphs=${graphs}/>`;
 
     const extraFilters = (staff!=="all"?1:0)+(catF!=="all"?1:0)+(q.trim()?1:0);
     const filtered = mode!=="month" || staff!=="all" || catF!=="all" || !!q.trim() || kind!=="all" || settleF!=="all";
@@ -1699,7 +1769,7 @@
       </div>
 
       <section class="board" aria-label="Totals">
-        <div class="tile hero s5">
+        <div class=${"tile hero "+(graphs?"s5":"s12")}>
           <div class="k">${net>=0?"Net":"Short"} for ${mode==="all"?"every entry":periodLabel}${staff!=="all"?(", "+(staff==="__none"?"unassigned":dispName(staff,userMap))):""}${catF!=="all"?(", "+catF):""}</div>
           <div class="fig">${money(net)}</div>
           <div class="who">
@@ -1709,7 +1779,7 @@
             ${cashRows.length===0 && html`<div><span>Nothing collected under this filter</span></div>`}
           </div>
         </div>
-        <div class="s7"><${LedgerDash} entries=${chartBase} live=${live}/></div>
+        ${graphs && html`<div class="s7 graph"><${LedgerDash} entries=${chartBase} live=${live}/></div>`}
 
         <div class="tile in s4">
           <div class="k">Taken in</div>
@@ -1745,7 +1815,7 @@
           </div>
       </div>`}
 
-      ${isAdmin && html`<div class="strip">
+      ${isAdmin && html`<div class="strip xls">
         <div><b>Import from Excel</b>
           <div class="tiny muted">For admins. Columns: date, description, user, Dr, Cr</div></div>
         <div class="row" style=${{gap:6}}>
@@ -1940,7 +2010,7 @@
       </${Sheet}>`}
     ${splitFor && html`<${SplitSheet} entry=${splitFor} staffOpts=${staffOpts} meEmail=${meEmail} userMap=${userMap}
         busy=${splitBusy} onClose=${()=>setSplitFor(null)} onConfirm=${(parts)=>applySplit(splitFor,parts)}/>`}
-    ${cashSheet && html`<${CashSheet} rows=${cashRows} userMap=${userMap} onClose=${()=>setCashSheet(false)}/>`}
+    ${cashSheet && html`<${CashSheet} rows=${flowRows} income=${income} expense=${expense} period=${mode==="all"?"every entry":periodLabel} userMap=${userMap} onClose=${()=>setCashSheet(false)}/>`}
     ${owedSheet && html`<${ReceivablesSheet} groups=${owedGroups} onClose=${()=>setOwedSheet(false)}/>`}
     ${recon && html`<${ReconSheet} rows=${billRows} importedRefs=${importedRefs} importedByRef=${importedByRef}
         billRowCount=${billRowCount} voidedRefs=${voidedRefs} orphanRows=${orphanRows}
@@ -2122,22 +2192,22 @@
     </${Sheet}>`;
   }
 
-  /* Money each person has actually collected under the current filter. */
-  function CashSheet({rows,userMap,onClose}){
-    const total=rows.reduce((s,r)=>s+r.total,0);
-    return html`<${Sheet} onClose=${onClose} title="Cash in hand">
-      <p class="tiny muted" style=${{margin:"0 2px 10px"}}>Settled income credited to each person for the period, staff and category chosen. Bill sales included.</p>
+  /* What was received and what was spent under the current filter, in total and
+     by the person each settled entry is credited to. */
+  function CashSheet({rows,income,expense,period,userMap,onClose}){
+    return html`<${Sheet} onClose=${onClose} title="Received and spent">
+      <p class="tiny muted" style=${{margin:"0 2px 10px"}}>Settled entries for ${period}, with any staff or category filter applied</p>
+      <div class="stats">
+        <div class="stat green"><div class="k">Received</div><div class="v">${money(income)}</div></div>
+        <div class="stat red"><div class="k">Spent</div><div class="v">${money(expense)}</div></div>
+      </div>
       ${rows.length===0
-        ? html`<div class="empty"><${Icon} name="book"/>Nothing has been collected under this filter</div>`
-        : html`<div>
-            <div class="between" style=${{margin:"0 2px 6px"}}>
-              <span class="seclabel" style=${{margin:0}}>Total</span>
-              <b style=${{color:'var(--ink)'}}>${money(total)}</b>
-            </div>
-            ${rows.map(r=> html`<div class="entry" key=${r.who||"__none"}>
-              <span class="dot c"></span>
-              <div class="grow"><b class="ell">${r.who?dispName(r.who,userMap):"Unassigned"}</b></div>
-              <div class="amt" style=${{color:'var(--credit)'}}>${money(r.total)}</div>
+        ? html`<div class="empty"><${Icon} name="book"/>Nothing received or spent under this filter</div>`
+        : html`<div class="flow">
+            <div class="fh"><span>Person</span><span>Received</span><span>Spent</span></div>
+            ${rows.map(r=> html`<div key=${r.who||"__none"}>
+              <b class="ell">${r.who?dispName(r.who,userMap):"Unassigned"}</b>
+              <span class="c">${money(r.income)}</span><span class="d">${money(r.expense)}</span>
             </div>`)}
           </div>`}
     </${Sheet}>`;
@@ -2360,7 +2430,7 @@
   /* =====================================================================
      INVENTORY MODULE
      ===================================================================== */
-  function Inventory({me,online}){
+  function Inventory({me,online,graphs}){
     const arrive=useArrival();
     const [items,setItems]=useState([]);
     const [moves,setMoves]=useState([]);
@@ -2390,7 +2460,8 @@
       try{
         const [i,m]=await Promise.all([
           sb.from("mh_inventory_items").select("*").order("name"),
-          sb.from("mh_stock_moves").select("*").order("created_at",{ascending:false}).limit(mvLimit)
+          sb.from("mh_stock_moves").select("*")
+            .order("move_date",{ascending:false,nullsFirst:false}).order("created_at",{ascending:false}).limit(mvLimit)
         ]);
         if(i.error) throw i.error;
         setItems((i.data||[]).filter(x=>x.active!==false));
@@ -2520,7 +2591,7 @@
         </div>`)}</div>`}
 
       <div class="board" style=${{marginTop:12}}>
-      <div class="s7">
+      <div class=${graphs?"s7":"s12"}>
       <div class="card">
         <div class="hd">
           <div><h3>Stock moves</h3>
@@ -2546,10 +2617,10 @@
           <span class="spin" style=${{width:12,height:12}}></span> Loading older moves</div>`}
       </div>
       </div>
-      <div class="s5 stack2">
+      ${graphs && html`<div class="s5 stack2 graph">
         <${StockFlow} moves=${moves}/>
         <${StockLevels} levels=${levels} live=${live}/>
-      </div>
+      </div>`}
       </div>
 
       <${PrimaryAction} label="New item" onClick=${()=>setEdit({})}/>
@@ -2691,6 +2762,12 @@
   }
 
   const MOVE_META={ in:["+","c","Purchase / in"], out:["−","d","Used / out"], waste:["−","d","Wastage"], adjust:["±","","Adjustment"] };
+  // The date the person gave is the date of the move. The clock time is only
+  // shown when it was recorded that same day, since that is when it is true.
+  const moveWhen=(mv)=>{
+    const d=String(mv.move_date||"").slice(0,10), at=mv.created_at?new Date(mv.created_at):null;
+    return !d || (at && !isNaN(at) && localISO(at)===d) ? fmtDT(mv.created_at) : fmtDate(d);
+  };
   function MoveRow({mv,items}){
     const it=items.find(x=>x.id===mv.item_id);
     const meta=MOVE_META[mv.move_type]||["","",mv.move_type];
@@ -2698,7 +2775,7 @@
       <span class=${"dot "+(meta[1]||"c")} style=${{background: meta[1]==="d"?"var(--out)":meta[1]==="c"?"var(--in)":"var(--muted-2)"}}></span>
       <div class="grow">
         <div class="facts"><b>${it?it.name:"(item)"}</b><span class="tiny muted" style=${{marginLeft:12}}>${meta[2]}</span></div>
-        <div class="tiny muted facts"><span>${fmtDT(mv.created_at||mv.move_date)}</span>${mv.note && html`<span>${mv.note}</span>`}${mv.created_by && html`<span>${dispName(mv.created_by)}</span>`}</div>
+        <div class="tiny muted facts"><span>${moveWhen(mv)}</span>${mv.note && html`<span>${mv.note}</span>`}${mv.created_by && html`<span>${dispName(mv.created_by)}</span>`}</div>
       </div>
       <div class="amt" style=${{color: meta[1]==="d"?"var(--debit)":meta[1]==="c"?"var(--credit)":"var(--ink)"}}>${meta[0]}${num(mv.qty)} ${it?it.unit||"":""}</div>
     </div>`;
@@ -2825,7 +2902,7 @@
   }
 
   function MoveSheet({item,me,onClose,onSaved}){
-    const [type,setType]=useState("in");
+    const [type,setType]=useState("out");   // using stock up is the everyday case
     const [qty,setQty]=useState(""); const [cost,setCost]=useState(item.cost_price?String(item.cost_price):"");
     const [note,setNote]=useState(""); const [date,setDate]=useState(todayISO());
     const [busy,setBusy]=useState(false);
@@ -2834,7 +2911,7 @@
     const projected = type==="in"? cur+q : type==="adjust"? q : cur-q;
 
     async function save(){
-      if(type!=="adjust" && q<=0){ return; }
+      if(!date || (type!=="adjust" && q<=0)){ return; }
       setBusy(true);
       try{
         await recordStockMove(item,{ type, qty:q, cost, note, date, email: me&&me.email });
@@ -2849,7 +2926,7 @@
       </div>
       <label>Movement</label>
       <div class="seg ${type==='out'||type==='waste'?'alt':''}">
-        ${[["in","Purchase"],["out","Used"],["waste","Waste"],["adjust","Set to"]].map(o=>
+        ${[["out","Used"],["in","Purchase"],["waste","Waste"],["adjust","Set to"]].map(o=>
           html`<button key=${o[0]} class=${type===o[0]?"on":""} onClick=${()=>setType(o[0])}>${o[1]}</button>`)}
       </div>
       <label>${type==="adjust"?"New counted stock":"Quantity"} (${item.unit||"unit"})</label>
@@ -2863,8 +2940,9 @@
       <div class="banner quiet">
         New stock: <b>${isNaN(projected)?cur:Math.round(projected*1000)/1000} ${item.unit||""}</b>
       </div>
-      <div style=${{height:14}}></div>
-      <button class="btn" disabled=${busy||(type!=="adjust"&&q<=0)} onClick=${save}>${busy?"Saving…":"Record movement"}</button>
+      <div class="sheet-foot">
+        <button class="btn" disabled=${busy||!date||(type!=="adjust"&&q<=0)} onClick=${save}>${busy?"Saving…":"Record movement"}</button>
+      </div>
     </${Sheet}>`;
   }
 

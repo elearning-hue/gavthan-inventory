@@ -165,6 +165,18 @@ or derive qty from the sum of `mh_stock_moves`.
 ## ACTIONS TAKEN (newest first)
 
 ### 2026-12-28
+- **Phone-first pass, graph toggle, move dates.**
+  - Two taps within 400ms on the Ledger or Inventory tab show or hide that
+    book's graphs. Remembered per device in `localStorage` (`gh-graphs`).
+  - Stock moves are listed, charted and dated by `move_date`, the date the
+    person picked. They used `created_at`, so a backdated move looked like
+    today's. `created_at` is still written as the record of when it was typed.
+  - The movement form opens on Used (was Purchase).
+  - Hero "Full list" shows total received and spent, then both per person
+    (`flowRows`, same settled rows as the tiles).
+  - Import from Excel is hidden at 820px and below.
+  - On phones: page title is screen-reader only, figures come before the
+    graph, tiles and items are shorter, low stock and sync share a row.
 - **Phone hero shortened, dark theme made neutral.** The phone hero showed one
   name per row and filled half the screen; the top three now sit side by side.
   Dark surfaces, text and lines are plain greys (were green-tinted), so green
