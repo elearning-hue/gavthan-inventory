@@ -165,6 +165,11 @@ or derive qty from the sum of `mh_stock_moves`.
 ## ACTIONS TAKEN (newest first)
 
 ### 2026-12-28
+- **Phone hero shortened, dark theme made neutral.** The phone hero showed one
+  name per row and filled half the screen; the top three now sit side by side.
+  Dark surfaces, text and lines are plain greys (were green-tinted), so green
+  only appears where it means something. The meter hatch and drawer footer
+  fade, the last two gradients, are flat now.
 - **Contemporary redesign of every screen.** An earlier attempt the same day
   (`0379d3d`, a Paithani sari theme) was rejected as not contemporary enough
   and reverted. Do not bring back heritage or ornamental styling.

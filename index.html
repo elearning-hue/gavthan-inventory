@@ -16,7 +16,7 @@
   window.__theme=function(){ try{ var t=localStorage.getItem("gh-theme"); if(t==="light"||t==="dark") return t; }catch(e){}
     return window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"; };
   window.__paint=function(t){ document.documentElement.setAttribute("data-theme",t);
-    var m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=t==="dark"?"#101A16":"#EDF1EE"; };
+    var m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=t==="dark"?"#141414":"#EDF1EE"; };
   __paint(__theme());
 </script>
 <style>
@@ -55,9 +55,9 @@
     color-scheme:light;
   }
   :root[data-theme="dark"]{
-    --bg:#101A16; --surface:#192620; --surface-2:#203029; --surface-3:#2B3E36;
-    --ink:#EEF5F0; --muted:#AFC1B7; --muted-2:#A0B3A9;
-    --line:rgba(238,245,240,.1); --line-strong:rgba(238,245,240,.24);
+    --bg:#141414; --surface:#1E1E1E; --surface-2:#282828; --surface-3:#353535;
+    --ink:#F4F4F4; --muted:#BDBDBD; --muted-2:#A8A8A8;
+    --line:rgba(255,255,255,.1); --line-strong:rgba(255,255,255,.24);
 
     --accent:#86DBB7; --accent-hi:#A3E8CA; --accent-fg:#06271B;
     --credit:#8BE0BC; --debit:#FFA98E; --warn:#FFD466;
@@ -171,10 +171,11 @@
   /* one scale for both tiles, so the two bars compare by eye */
   .meter{display:flex;gap:2px;height:10px;width:100%}
   .meter i{display:block;width:calc(var(--w)*1%);border-radius:3px;background:var(--tone);transform-origin:left;transition:width .5s var(--ease)}
-  .meter i+i{background:repeating-linear-gradient(115deg,var(--tone) 0 3px,transparent 3px 6px)}
+  .meter i+i{background:color-mix(in srgb,var(--tone) 40%,transparent)}
   .tile.in{--tone:var(--in)} .tile.out{--tone:var(--out-deep)}
 
   .hero{background:var(--hero);--ink:#FFFFFF;--muted:rgba(255,255,255,.86);--line:rgba(255,255,255,.2);padding:24px 26px 22px}
+  .hero:empty{min-height:330px}
   .hero .fig{font-size:clamp(42px,14.2cqi,88px);margin:14px 0 24px}
   .who{margin-top:auto;--line:color-mix(in srgb,var(--ink) 18%,transparent)}
   .who>div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
@@ -283,7 +284,7 @@
   }
   .sheet-foot{
     position:sticky;bottom:0;z-index:3;margin:auto -26px 0;padding:18px 26px max(22px,env(safe-area-inset-bottom));
-    background:linear-gradient(transparent,var(--surface) 14px);
+    background:var(--surface);
   }
 
   .entry{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -461,10 +462,17 @@
     .s4.wait,.inv .s3,.inv .s4{grid-column:1/-1}
     .tile{padding:16px;min-height:140px}
     .tile .k{font-size:14px} .tile .note{font-size:13px}
-    .hero{padding:20px}
+    /* kept short so the day's figures start on the first screen: the three
+       names sit side by side instead of one per row */
+    .hero{padding:14px 16px}
+    .hero:empty{min-height:181px}
     .tile.hero{display:flex}
-    .tile.hero .fig{font-size:clamp(40px,15cqi,84px);margin:10px 0 18px}
-    .tile.hero .who{margin-top:auto}
+    .tile.hero .fig{font-size:clamp(30px,10cqi,44px);margin:4px 0 6px}
+    .tile.hero .who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px;margin-top:0}
+    .tile.hero .who>div{display:block;border-top:0;padding:0;font-size:14px;line-height:1.4}
+    .tile.hero .who>.whd{grid-column:1/-1;display:flex;border-top:1px solid var(--line);min-height:52px}
+    .tile.hero .who>.whd+div:last-child{grid-column:1/-1}
+    .tile.hero .who>div:not(.whd)>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .card .hd{flex-direction:column;align-items:flex-start;padding:16px 16px 12px}
     .card .hd>.row{width:100%;flex-wrap:wrap}
     .pad{padding:14px 16px 16px}
@@ -1080,7 +1088,7 @@
     return html`<div class="page waiting" aria-busy="true" aria-label=${"Loading "+title}>
       <div class="pagehd"><h1>${title}</h1></div>
       <div class="board">
-        <div class="tile hero s5" style=${{minHeight:330}}></div><div class="tile s7"></div>
+        <div class="tile hero s5"></div><div class="tile s7"></div>
         <div class="tile in s4"></div><div class="tile out s4"></div><div class="tile wait s4"></div>
       </div>
     </div>`;
